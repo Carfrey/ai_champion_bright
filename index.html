@@ -1,804 +1,537 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧸 JJ Company M.T. 스마트 다이어리</title>
-    <!-- Tailwind CSS & FontAwesome -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@400;700;900&family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Pretendard', 'Fredoka', 'Nunito', sans-serif;
-            background-color: #FCF6F0; /* 따뜻하고 부드러운 오트밀 색상 */
-            color: #4A3E3D; /* 가독성 높은 진한 브라운 코코아 톤 */
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행정안전부 민원서비스 포털</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            gov: {
+              blue: '#003366',
+              lightblue: '#0066cc',
+              accent: '#2563eb',
+              bg: '#f8fafc',
+            }
+          }
         }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F5EFE6;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #FFCDB2;
-            border-radius: 10px;
-        }
-        .bouncy-hover {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .bouncy-hover:hover {
-            transform: translateY(-2px) scale(1.02);
-        }
-        .bouncy-hover:active {
-            transform: translateY(1px) scale(0.98);
-        }
-    </style>
+      }
+    }
+  </script>
 </head>
-<body class="selection:bg-[#FFD1D1] selection:text-[#803E3D] min-h-screen pb-16 relative">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
-    <!-- CUTE NOTIFICATION TOAST POPUP (Using safe custom UI messaging, NO alert) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-[#FF9E80] to-[#FF80AB] text-white text-xs md:text-sm font-bold px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 border-2 border-white transition-all duration-300 transform translate-y-10 opacity-0 hidden">
-      <span>🧸</span>
-      <p id="toast-message"></p>
+  <!-- 헤더 영역 -->
+  <header class="bg-gov-blue text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-m max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-white text-gov-blue p-2 rounded-lg font-bold text-xl">
+          <i class="fa-solid font-bold fa-landmark"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">행정안전부 민원서비스 혁신 포털</h1>
+          <p class="text-xs text-blue-200 hidden sm:block">시민 중심의 디지털 민원 서비스 통합 관리</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 text-sm">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+          <span class="w-2 h-2 mr-1.5 bg-blue-500 rounded-full animate-ping"></span>
+          실시간 연동 중
+        </span>
+      </div>
     </div>
+  </header>
 
-    <!-- CUTE HEADER -->
-    <header class="relative overflow-hidden bg-gradient-to-b from-[#FFF2EB] to-[#FFF9F5] border-b-4 border-[#F5E1D3] py-10 px-4 text-center">
-        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#FFB4A2_1.5px,transparent_1.5px)] bg-[size:24px_24px]"></div>
+  <!-- 메인 컨테이너 -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 카드뉴스 섹션 (외부 리소스 임베드 필수 요구사항 구현) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-newspaper text-gov-lightblue"></i>
+            민원서비스 혁신 주요 소식 (카드뉴스)
+          </h2>
+          <p class="text-sm text-slate-500">디지털 정부 혁신 및 통합 민원 서비스 안내</p>
+        </div>
+        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">카드뉴스 5장 임베드 완료</span>
+      </div>
+
+      <!-- 카드뉴스 갤러리 그리드 (최소 3장 이상 노출) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- 카드뉴스 #1 -->
+        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(1)">
+          <img src="카드뉴스1.png" id="cardImg1" onerror="handleCardImgError(this, 1)" alt="카드뉴스 1 - 민원 서비스 혁신" class="w-full h-auto object-cover aspect-square">
+          <div class="p-3 bg-white">
+            <span class="text-xs font-semibold text-blue-600">#1 혁신소식</span>
+            <h3 class="text-sm font-bold text-slate-800 truncate">민원 서비스 혁신</h3>
+          </div>
+        </div>
+
+        <!-- 카드뉴스 #2 -->
+        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(2)">
+          <img src="카드뉴스2.png" id="cardImg2" onerror="handleCardImgError(this, 2)" alt="카드뉴스 2 - 정부24 고도화" class="w-full h-auto object-cover aspect-square">
+          <div class="p-3 bg-white">
+            <span class="text-xs font-semibold text-orange-600">#2 정부24</span>
+            <h3 class="text-sm font-bold text-slate-800 truncate">정부24 고도화</h3>
+          </div>
+        </div>
+
+        <!-- 카드뉴스 #3 -->
+        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(3)">
+          <img src="카드뉴스3.png" id="cardImg3" onerror="handleCardImgError(this, 3)" alt="카드뉴스 3 - AI 챗봇 도입" class="w-full h-auto object-cover aspect-square">
+          <div class="p-3 bg-white">
+            <span class="text-xs font-semibold text-emerald-600">#3 AI 서비스</span>
+            <h3 class="text-sm font-bold text-slate-800 truncate">AI 챗봇 도입</h3>
+          </div>
+        </div>
+
+        <!-- 카드뉴스 #4 -->
+        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(4)">
+          <img src="카드뉴스4.png" id="cardImg4" onerror="handleCardImgError(this, 4)" alt="카드뉴스 4 - 부처 간 연계" class="w-full h-auto object-cover aspect-square">
+          <div class="p-3 bg-white">
+            <span class="text-xs font-semibold text-purple-600">#4 시스템연계</span>
+            <h3 class="text-sm font-bold text-slate-800 truncate">부처 간 연계</h3>
+          </div>
+        </div>
+
+        <!-- 카드뉴스 #5 -->
+        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(5)">
+          <img src="카드뉴스5.png" id="cardImg5" onerror="handleCardImgError(this, 5)" alt="카드뉴스 5 - 만족도 조사" class="w-full h-auto object-cover aspect-square">
+          <div class="p-3 bg-white">
+            <span class="text-xs font-semibold text-amber-600">#5 만족도</span>
+            <h3 class="text-sm font-bold text-slate-800 truncate">시민 만족도 4.32점</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 키워드 검색 및 필터링 섹션 -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-gov-lightblue"></i>
+            민원서비스 검색 및 필터링
+          </h2>
+          <p class="text-sm text-slate-500">민원분야, 소관기관 및 키워드로 검색이 가능합니다.</p>
+        </div>
+
+        <!-- 검색 결과 N건 표시 영역 -->
+        <div id="searchCountBadge" class="self-start md:self-auto bg-blue-50 border border-blue-200 text-blue-800 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-list-check"></i>
+          <span>결과 <span id="resultCount" class="text-blue-600 text-base">22</span>건</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 통합 검색어 입력 -->
+        <div>
+          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">키워드 검색 (서비스명/분야/기관)</label>
+          <div class="relative">
+            <input type="text" id="searchInput" placeholder="검색어를 입력하세요..." class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
+          </div>
+        </div>
+
+        <!-- 민원분야 필터 -->
+        <div>
+          <label for="categorySelect" class="block text-xs font-semibold text-slate-600 mb-1">민원분야 선택</label>
+          <select id="categorySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            <option value="">전체 분야</option>
+          </select>
+        </div>
+
+        <!-- 소관기관 필터 -->
+        <div>
+          <label for="agencySelect" class="block text-xs font-semibold text-slate-600 mb-1">소관기관 선택</label>
+          <select id="agencySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            <option value="">전체 소관기관</option>
+          </select>
+        </div>
+
+        <!-- 온라인 처리 여부 필터 -->
+        <div>
+          <label for="onlineSelect" class="block text-xs font-semibold text-slate-600 mb-1">온라인 처리 여부</label>
+          <select id="onlineSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            <option value="">전체</option>
+            <option value="가능">온라인 가능</option>
+            <option value="불가">온라인 불가</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 검색 초기화 버튼 -->
+      <div class="mt-4 flex justify-end">
+        <button id="resetBtn" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left"></i> 필터 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- 민원분야 카드 섹션 (요구사항: 민원분야명 · 건수 · 평균 처리기한일) -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-gov-lightblue"></i>
+            민원분야별 현황 카테고리
+          </h2>
+          <p class="text-sm text-slate-500">분야별 서비스 건수 및 평균 처리기한일 통계 카드입니다. (클릭시 해당 분야 필터링)</p>
+        </div>
+      </div>
+
+      <!-- 민원분야 카드가 동적으로 동적으로 동적으로 동적으로 렌더링될 영역 -->
+      <div id="categoryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- JS로 동적 생성됨 -->
+      </div>
+    </section>
+
+    <!-- 민원서비스 상세 목록 섹션 -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-table-list text-gov-lightblue"></i>
+          민원서비스 상세 데이터 목록
+        </h2>
+        <span class="text-xs text-slate-500">총 22건의 데이터 연동 완료</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+              <th class="py-3.5 px-4 font-semibold">서비스ID</th>
+              <th class="py-3.5 px-4 font-semibold">서비스명</th>
+              <th class="py-3.5 px-4 font-semibold">민원분야</th>
+              <th class="py-3.5 px-4 font-semibold">소관기관</th>
+              <th class="py-3.5 px-4 font-semibold text-center">온라인 처리</th>
+              <th class="py-3.5 px-4 font-semibold text-right">처리기한(일)</th>
+              <th class="py-3.5 px-4 font-semibold text-right">수수료(원)</th>
+            </tr>
+          </thead>
+          <tbody id="servicesTableBody" class="divide-y divide-slate-200 text-sm">
+            <!-- JS로 동적 생성됨 -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 데이터가 없는 경우 안내 -->
+      <div id="noResultsMessage" class="hidden p-12 text-center text-slate-500">
+        <i class="fa-solid fa-circle-exclamation text-4xl mb-3 text-slate-300"></i>
+        <p class="text-base font-medium">검색 결과가 없습니다.</p>
+        <p class="text-xs mt-1">다른 검색어나 필터 조건으로 다시 시도해보세요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 영역 -->
+  <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+      <div>
+        <p class="font-bold text-slate-200 mb-1">행정안전부 민원제도혁신 과제 산출물</p>
+        <p>© 2026 Ministry of the Interior and Safety. All rights reserved.</p>
+      </div>
+      <div class="flex items-center space-x-4 text-slate-400">
+        <span><i class="fa-solid fa-file-csv mr-1"></i>민원서비스.csv 기반</span>
+        <span>|</span>
+        <span><i class="fa-solid fa-code mr-1"></i>정적 페이지 구현 완료</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 카드뉴스 상세 모달 -->
+  <div id="cardModal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm" onclick="closeCardModal()">
+    <div class="bg-white rounded-2xl overflow-hidden max-w-lg w-full shadow-2xl transition-transform" onclick="event.stopPropagation()">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-slate-800">카드뉴스 상세보기</h3>
+        <button onclick="closeCardModal()" class="text-slate-400 hover:text-slate-600 p-1 text-xl">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 bg-slate-50 flex justify-center">
+        <img id="modalImg" src="" alt="카드뉴스 확대보기" class="rounded-xl shadow-md w-full max-w-sm h-auto aspect-square object-cover">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 카드뉴스 원본 정보 및 이미지 대체용 SVG 생성기
+    const cardDataMap = {
+      1: { num: '#1', title: '민원 서비스 혁신', items: ['디지털 전환 가속', '응답시간 단축', '시민 만족도 향상'], bg: '#1b497d' },
+      2: { num: '#2', title: '정부24 고도화', items: ['통합 본인확인', '페이지뷰 32억 회', '모바일 비율 78%'], bg: '#c84527' },
+      3: { num: '#3', title: 'AI 챗봇 도입', items: ['24시간 응답', '다국어 지원', '자동 분류 처리'], bg: '#23854e' },
+      4: { num: '#4', title: '부처 간 연계', items: ['데이터 자동 공유', '일회 입력 원칙', '시민 부담 감소'], bg: '#5d3184' },
+      5: { num: '#5', title: '만족도 4.32점', items: ['친절성 4.36점', '신속성 4.32점', '정확성 4.28점'], bg: '#b1751d' }
+    };
+
+    function generateCardSvg(num) {
+      const card = cardDataMap[num];
+      if (!card) return '';
+      
+      const itemsSvg = card.items.map((item, idx) => 
+        `<text x="35" y="${200 + idx * 36}" fill="#ffffff" font-size="20" font-family="'Noto Sans KR', sans-serif">${item}</text>`
+      ).join('');
+
+      const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <rect width="400" height="400" fill="${card.bg}"/>
+        <text x="35" y="55" fill="#ffffff" font-size="18" font-family="'Noto Sans KR', sans-serif" opacity="0.9">${card.num}</text>
+        <text x="35" y="130" fill="#ffffff" font-size="30" font-weight="bold" font-family="'Noto Sans KR', sans-serif">${card.title}</text>
+        ${itemsSvg}
+      </svg>`;
+
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+    }
+
+    // 로컬 카드뉴스1~5.png 로드 실패시 SVG로 자동 대체
+    function handleCardImgError(img, cardNum) {
+      img.onerror = null;
+      img.src = generateCardSvg(cardNum);
+    }
+
+    // 카드뉴스 모달 열기 / 닫기
+    function openCardModal(cardNum) {
+      const imgElem = document.getElementById(`cardImg${cardNum}`);
+      const modal = document.getElementById('cardModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+
+      if (imgElem && cardDataMap[cardNum]) {
+        modalImg.src = imgElem.src;
+        modalTitle.textContent = `${cardDataMap[cardNum].num} ${cardDataMap[cardNum].title}`;
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function closeCardModal() {
+      document.getElementById('cardModal').classList.add('hidden');
+    }
+
+    // 첨부 데이터 JSON 연동 (22건)
+    const rawData = [
+      { "서비스ID": "S001", "서비스명": "주민등록등본 발급", "소관기관": "주민센터", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 7, "수수료": 500 },
+      { "서비스ID": "S002", "서비스명": "전입신고", "소관기관": "복지정책과", "민원분야": "주민등록", "온라인처리": "불가", "처리기한일": 1, "수수료": 0 },
+      { "서비스ID": "S003", "서비스명": "인감증명 발급", "소관기관": "복지정책과", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
+      { "서비스ID": "S004", "서비스명": "주민등록증 재발급", "소관기관": "건축과", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
+      { "서비스ID": "S005", "서비스명": "건축물대장 발급", "소관기관": "구청 민원봉사과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 0, "수수료": 1000 },
+      { "서비스ID": "S006", "서비스명": "건축허가 신청", "소관기관": "건축과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 1, "수수료": 2000 },
+      { "서비스ID": "S007", "서비스명": "용도변경 신고", "소관기관": "시청 민원과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 0, "수수료": 0 },
+      { "서비스ID": "S008", "서비스명": "지방세 납부확인서", "소관기관": "건축과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 1, "수수료": 1000 },
+      { "서비스ID": "S009", "서비스명": "취득세 신고", "소관기관": "교통행정과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
+      { "서비스ID": "S010", "서비스명": "재산세 조회", "소관기관": "교통행정과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 3, "수수료": 0 },
+      { "서비스ID": "S011", "서비스명": "기초연금 신청", "소관기관": "건축과", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 7, "수수료": 500 },
+      { "서비스ID": "S012", "서비스명": "복지급여 조회", "소관기관": "시청 민원과", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 14, "수수료": 5000 },
+      { "서비스ID": "S013", "서비스명": "장애인 등록", "소관기관": "주민센터", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 5, "수수료": 0 },
+      { "서비스ID": "S014", "서비스명": "자동차 등록", "소관기관": "주민센터", "민원분야": "교통", "온라인처리": "가능", "처리기한일": 1, "수수료": 5000 },
+      { "서비스ID": "S015", "서비스명": "운전면허 갱신", "소관기관": "교통행정과", "민원분야": "교통", "온라인처리": "불가", "처리기한일": 1, "수수료": 0 },
+      { "서비스ID": "S016", "서비스명": "주정차 위반 조회", "소관기관": "주민센터", "민원분야": "교통", "온라인처리": "가능", "처리기한일": 7, "수수료": 1000 },
+      { "서비스ID": "S017", "서비스명": "배출시설 신고", "소관기관": "주민센터", "민원분야": "환경", "온라인처리": "가능", "처리기한일": 1, "수수료": 0 },
+      { "서비스ID": "S018", "서비스명": "폐기물 처리 신청", "소관기관": "시청 민원과", "민원분야": "환경", "온라인처리": "가능", "처리기한일": 14, "수수료": 5000 },
+      { "서비스ID": "S019", "서비스명": "식품영업 신고", "소관기관": "건축과", "민원분야": "위생", "온라인처리": "가능", "처리기한일": 3, "수수료": 2000 },
+      { "서비스ID": "S020", "서비스명": "위생업소 조회", "소관기관": "시청 민원과", "민원분야": "위생", "온라인처리": "불가", "처리기한일": 7, "수수료": 500 },
+      { "서비스ID": "S021", "서비스명": "여권 발급 신청", "소관기관": "건축과", "민원분야": "여권", "온라인처리": "가능", "처리기한일": 7, "수수료": 1000 },
+      { "서비스ID": "S022", "서비스명": "여권 재발급", "소관기관": "교통행정과", "민원분야": "여권", "온라인처리": "가능", "처리기한일": 1, "수수료": 1000 }
+    ];
+
+    // 분야별 컬러 & 아이콘 매핑
+    const categoryTheme = {
+      '주민등록': { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: 'fa-id-card' },
+      '건축': { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: 'fa-building' },
+      '세무': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', icon: 'fa-coins' },
+      '복지': { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', icon: 'fa-hand-holding-heart' },
+      '교통': { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', icon: 'fa-car' },
+      '환경': { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', icon: 'fa-leaf' },
+      '위생': { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', icon: 'fa-utensils' },
+      '여권': { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', icon: 'fa-passport' }
+    };
+
+    // DOM 요소 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      initFilterOptions();
+      renderCategoryCards(rawData);
+      renderTable(rawData);
+
+      // 이벤트 리스너 등록
+      document.getElementById('searchInput').addEventListener('input', filterData);
+      document.getElementById('categorySelect').addEventListener('change', filterData);
+      document.getElementById('agencySelect').addEventListener('change', filterData);
+      document.getElementById('onlineSelect').addEventListener('change', filterData);
+      document.getElementById('resetBtn').addEventListener('click', resetFilters);
+    });
+
+    // 드롭다운 옵션 초기화
+    function initFilterOptions() {
+      const categories = [...new Set(rawData.map(item => item.민원분야))];
+      const agencies = [...new Set(rawData.map(item => item.소관기관))];
+
+      const catSelect = document.getElementById('categorySelect');
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      });
+
+      const agencySelect = document.getElementById('agencySelect');
+      agencies.forEach(agency => {
+        const opt = document.createElement('option');
+        opt.value = agency;
+        opt.textContent = agency;
+        agencySelect.appendChild(opt);
+      });
+    }
+
+    // 민원분야 카드 계산 및 렌더링 (요구사항: 민원분야명 · 건수 · 평균 처리기한일)
+    function renderCategoryCards(currentData) {
+      const grid = document.getElementById('categoryCardsGrid');
+      grid.innerHTML = '';
+
+      // 전체 데이터 기준으로 분야 목록 생성
+      const categories = [...new Set(rawData.map(item => item.민원분야))];
+
+      categories.forEach(cat => {
+        // 필터링된 전체 데이터 내 해당 분야 항목들
+        const items = currentData.filter(d => d.민원분야 === cat);
+        const count = items.length;
         
-        <div class="relative max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-1.5 bg-[#FFF0E2] border-2 border-[#FFCCD5] text-[#E56A77] px-4 py-1 rounded-full text-xs font-black tracking-wider mb-3 animate-bounce shadow-sm">
-                🍓 JJ Company 2026 M.T. 🍓
-            </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold text-[#7D5A50] tracking-tight">
-                Honey JJ Company M.T. 다이어리
-            </h1>
-            <p class="mt-3 text-[#9E847A] text-xs md:text-sm max-w-xl mx-auto font-medium leading-relaxed">
-                경남 진주 출발 ➔ 익산 보석·힐링 코스 ➔ 군산 한일옥 ➔ 서천 에코리움 🌿<br>
-                안면도 수산시장 싱싱한 횟감과 리솜 야간 룸파티로 완성하는 완벽한 엠티! 🗺️🏡
-            </p>
-            
-            <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 text-2xs md:text-xs text-[#7A645A] bg-white/90 border-2 border-[#F3EDE2] px-4 py-2.5 rounded-2xl shadow-sm">
-                <span>📍 <strong>출발지: 경남 진주시</strong></span>
-                <span class="text-[#EADFC9]">|</span>
-                <span>📅 <strong>7월 10일(금) - 12일(일) [2박 3일]</strong></span>
-            </div>
-        </div>
-    </header>
-
-    <!-- MAIN INTERACTIVE CONTAINER -->
-    <main class="max-w-4xl mx-auto px-4 mt-8">
-        
-        <!-- TABS NAVIGATOR -->
-        <div class="flex overflow-x-auto gap-2 p-1.5 bg-[#F4EDE2] border-2 border-[#E3D5C1] rounded-2xl mb-8 shadow-inner scrollbar-none">
-            <button onclick="switchTab('day1')" id="btn-day1" class="tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-[#7A645A] hover:bg-[#FAF7F2]">
-                <span>🎈 1일차</span>
-                <span>진주 ➔ 익산 투어</span>
-            </button>
-            <button onclick="switchTab('day2')" id="btn-day2" class="tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-[#7A645A] hover:bg-[#FAF7F2]">
-                <span>🌊 2일차</span>
-                <span>군산 ➔ 서천 ➔ 태안</span>
-            </button>
-            <button onclick="switchTab('day3')" id="btn-day3" class="tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-[#7A645A] hover:bg-[#FAF7F2]">
-                <span>🍼 3일차</span>
-                <span>태안 ➔ 진주 복귀</span>
-            </button>
-            <button onclick="switchTab('bbq')" id="btn-bbq" class="tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-[#7A645A] hover:bg-[#FAF7F2]">
-                <span>🥩 바베큐 계산</span>
-                <span>고기/음주 뚝딱</span>
-            </button>
-        </div>
-
-        <!-- DAY 1 TIMELINE PANEL -->
-        <div id="panel-day1" class="tab-panel space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-[#E8DFD0] pb-3 mb-6">
-                <div>
-                    <h2 class="text-xl font-extrabold text-[#6E5044] flex items-center gap-2">
-                        <span class="w-3 h-6 bg-[#FFB4A2] rounded-full inline-block"></span>
-                        1일차: 진주 출발 및 익산 보석·숲·문화재 탐방
-                    </h2>
-                    <p class="text-xs text-[#9E847A] mt-1">알차고 밀도 높은 첫날 관광 및 중앙시장 장보기 코스 🗺️</p>
-                </div>
-                <span class="mt-2 sm:mt-0 text-3xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-3 py-1.5 rounded-xl">
-                    🏮 거점: 익산 고도한옥 1985
-                </span>
-            </div>
-
-            <!-- List Timeline -->
-            <div class="relative border-l-4 border-dashed border-[#F0E4D2] ml-4 md:ml-6 pl-6 md:pl-8 space-y-6">
-                <!-- Item 1: Departure -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 10:30</span>
-                            <span class="text-3xs font-bold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full">출발지: 진주시</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🚗 진주시청 기준 개별 출발</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">진주에서 고속도로를 이용하여 익산의 첫 번째 목적지인 '본향' 식당으로 신나게 이동합니다.</p>
-                        <div class="mt-3 bg-[#F0F8FF] border border-dashed border-sky-200 rounded-xl p-3 text-3xs text-sky-850 leading-relaxed">
-                            <strong class="block mb-1">🗺️ 구글맵 추천 고속도로 경로</strong>
-                            진주IC ➔ 남해고속도로 ➔ 순천완주고속도로 북상 ➔ 완주JC ➔ 새만금포항고속도로 ➔ 익산IC 진출 ➔ 식당 도착<br>
-                            <span class="text-sky-650 font-semibold">(총 거리 약 190km / 순수 주행 시간 약 2시간 15분 소요)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 2: Lunch -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 12:50</span>
-                            <span class="text-3xs font-bold text-[#4CAF50] bg-[#E8F5E9] px-2.5 py-1 rounded-full border border-[#C8E6C9]">🍀 예약 완료 🍀</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🍱 점심 식사 : 본향 익산</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">향토적인 깊은 맛이 매력적인 '서동선화' 마 한정식 코스 요리로 든든하게 여행의 첫 식사를 가집니다.</p>
-                    </div>
-                </div>
-
-                <!-- Item 3: Jewelry Museum -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 14:00</span>
-                            <span class="text-3xs font-bold text-amber-500 bg-[#FFFBEB] px-2 py-0.5 rounded-full">전시관</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">💎 익산보석박물관 관람</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">
-                            보석의 도시 익산의 상징적인 랜드마크!<br>
-                            진귀한 보석 원석들과 화려한 조형물들을 쾌적한 실내 전시관에서 감상합니다.
-                        </p>
-                        <div class="mt-2.5 bg-[#FFFDF7] border border-dashed border-[#FFCDB2] rounded-xl p-2.5 text-3xs text-[#8D6E63] leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 노트:</strong> 본향 식당에서 왕궁면의 보석박물관까지는 차량으로 약 5분 정도 걸리는 최적의 초인접 코스입니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 4: Wanggung Forest -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 15:10</span>
-                            <span class="text-3xs font-bold text-emerald-500 bg-[#E8F5E9] px-2 py-0.5 rounded-full">감성 정원</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🌿 왕궁 포레스트 온실 관람</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">동화 속에 들어온 듯한 숲 체험 공간과 초록빛 가득한 아늑한 실내 온실을 산책하며 감성 넘치는 사진을 찍어봅니다.</p>
-                        <div class="mt-2.5 bg-[#FFFDF7] border border-dashed border-[#FFCDB2] rounded-xl p-2.5 text-3xs text-[#8D6E63] leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 노트:</strong> 보석박물관에서 왕궁 포레스트까지는 차로 6분 이내에 도달하는 완벽한 연계 코스입니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 5: Mireuksaji -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 16:20</span>
-                            <span class="text-3xs font-bold text-violet-500 bg-violet-50 px-2 py-0.5 rounded-full">시간 여유 시</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🏛️ 미륵사지 및 국립익산박물관 관람</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">유네스코 세계문화유산인 미륵사지 석탑의 웅장함을 마주하고, 백제 문화의 정수를 모아놓은 국립박물관 전시를 차분하게 감상합니다.</p>
-                        <div class="mt-2.5 bg-[#FFFDF7] border border-dashed border-[#FFCDB2] rounded-xl p-2.5 text-3xs text-[#8D6E63] leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 노트:</strong> 왕궁 포레스트에서 미륵사지까지는 차량으로 서쪽 방향 약 15분 정도 소요됩니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 6: Market Shopping -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 17:40</span>
-                            <span class="text-3xs font-bold text-indigo-500 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">🔥 중앙시장 탐방 🔥</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🛍️ 익산 중앙시장 ➔ 바베큐 & 야식 획득 코스</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">
-                            전통이 고스란히 살아 숨 쉬는 익산 시내의 **중앙시장**을 둘러보며,<br>
-                            첫날 밤 한옥에서 만들어 먹을 바베큐 고기(삼겹살 등)와 신선한 채소, 그리고 밤에 먹을 군침 도는 야식거리들을 골고루 쇼핑합니다.
-                        </p>
-                        <div class="mt-3 bg-[#F0F8FF] border border-dashed border-sky-200 rounded-xl p-3 text-3xs text-sky-850 leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 및 이동 팁:</strong><br>
-                            미륵사지에서 남쪽 중앙시장까지는 차로 약 20분 소요됩니다. 시장에서 푸짐하게 장을 본 후, 숙소인 금마면의 '고도한옥 1985'까지는 차량으로 다시 약 18분 정도 걸려 도착하게 됩니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 7: Check-in -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#FFB4A2] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#FFB4A2] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#FFF0E8] text-[#E76F51] border border-[#FFD8C2] px-2.5 py-1 rounded-xl">🕒 19:00</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🏡 고도한옥 1985 입실 및 첫날 밤 친목 파티</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">은은한 조명이 켜진 감성 한옥 숙소에 체크인하여, 중앙시장에서 알차게 모아온 고기와 먹거리들로 첫날의 따뜻한 저녁 한 상을 직접 만들어 먹으며 잊지 못할 밤을 보냅니다.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- DAY 2 TIMELINE PANEL -->
-        <div id="panel-day2" class="tab-panel hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-[#E8DFD0] pb-3 mb-6">
-                <div>
-                    <h2 class="text-xl font-extrabold text-[#6E5044] flex items-center gap-2">
-                        <span class="w-3 h-6 bg-[#A3E4D7] rounded-full inline-block"></span>
-                        2일차: 익산역 ➔ 군산 한일옥 ➔ 서천 에코리움 ➔ 안면도 수산시장 ➔ 리솜
-                    </h2>
-                    <p class="text-xs text-[#9E847A] mt-1">이성당 빵지순례, 서천 실내 생태 온실 관람, 싱싱한 모둠회와 리솜 야식 콤보 🌊</p>
-                </div>
-                <span class="mt-2 sm:mt-0 text-3xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-3 py-1.5 rounded-xl">
-                    🏨 거점: 태안 안면도 아일랜드 리솜
-                </span>
-            </div>
-
-            <div class="relative border-l-4 border-dashed border-[#F0E4D2] ml-4 md:ml-6 pl-6 md:pl-8 space-y-6">
-                <!-- Check-out -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 11:00</span>
-                        <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🏡 고도한옥 1985 체크아웃</h4>
-                        <p class="text-xs text-[#7A645A] mt-1">소지품 유실이 없도록 더블 체크한 뒤 다음 거점을 향해 출동합니다.</p>
-                    </div>
-                </div>
-
-                <!-- Iksan Station -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 12:00</span>
-                        <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🚉 익산역 경유</h4>
-                        <p class="text-xs text-[#7A645A] mt-1">숙소에서 출발하여 약 20분을 이동해 익산역에서 중간 동료 합류 픽업 및 이동 동선 체크.</p>
-                    </div>
-                </div>
-
-                <!-- Confirm Hanilok -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 13:00</span>
-                            <span class="text-3xs font-bold text-[#FF6F61] bg-[#FFF0EE] px-2.5 py-1 rounded-full border border-[#FFD3CD]">⭐ 식사 확정 ⭐</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🍛 점심 식사 : 군산 한일옥</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">군산의 오랜 역사를 자랑하는 소고기무국의 절대 강자 **한일옥**에서 깊고 시원한 국물로 감동적인 점심식사를 만끽합니다.</p>
-                        <div class="mt-3 bg-[#F0F8FF] border border-dashed border-sky-200 rounded-xl p-3 text-3xs text-sky-850 leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 및 대기 꿀팁:</strong> 익산역에서 군산 한일옥까지는 차로 약 30분 소요됩니다.<br>
-                            <span class="text-rose-600 font-bold">★ 꿀팁:</span> 주말에는 대기가 매우 길 수 있으니, 출발하면서 '테이블링' 스마트폰 어플로 원격 줄서기를 걸어두시면 낭비 없이 완벽하게 세이브할 수 있어요!
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lee Sung Dang -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 14:30</span>
-                        <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🥖 이성당 명물 빵 쇼핑</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">전국에서 가장 오래된 대표 빵집에서 야채빵, 단팥빵을 가볍게 맛보고 디저트로 조달합니다.</p>
-                        <div class="mt-2.5 bg-[#FFFDF7] border border-dashed border-[#FFCDB2] rounded-xl p-2.5 text-3xs text-[#8D6E63] leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 노트:</strong> 한일옥에서 이성당 매장까지는 차로 3분(도보 약 5분) 미만의 사정거리에 위치해 있습니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ecorium -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 15:30</span>
-                            <span class="text-3xs font-bold text-emerald-500 bg-[#E8F8F5] px-2.5 py-0.5 rounded-full border border-[#A3E4D7]">🌿 대형 온실</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🌿 국립생태원 에코리움 관람 (충남 서천)</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">5대 기후대의 기묘하고 웅장한 자연 생태 환경을 그대로 집약해 둔 실내 식물 테마 전시관 '에코리움'을 쾌적하게 한 바퀴 돌며 산책합니다.</p>
-                        <div class="mt-3 bg-[#F4FBF7] border border-dashed border-emerald-200 rounded-xl p-3 text-3xs text-emerald-850 leading-relaxed">
-                            <strong>🗺️ 군산 ➔ 충남 서천 구글맵 연계 동선:</strong> 이성당에서 북쪽에 있는 **금강하구둑** 다리만 건너면, 단 15분 만에 서천 국립생태원에 편안하게 도킹합니다. 동선 배치가 완벽해요!
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Anmyeondo Fish Market -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm border-l-4 border-l-blue-400">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 17:10</span>
-                            <span class="text-3xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">🔥 활어회 포장 🔥</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🐟 안면도 수산시장 횟감 포장</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">태안 안면도의 중심부에 위치한 **안면도 수산시장**에 도착하여, 바베큐 파티 때 고기와 환상의 콜라보를 이룰 싱싱하고 쫄깃탱글한 제철 활어회를 푸짐하게 포장합니다.</p>
-                        <div class="mt-3 bg-[#F0F8FF] border border-dashed border-sky-200 rounded-xl p-3 text-3xs text-sky-850 leading-relaxed">
-                            <strong>🗺️ 서천 ➔ 대천 ➔ 보령해저터널 ➔ 안면도 수산시장 동선:</strong><br>
-                            서천 생태원에서 관람을 마친 뒤, 동서천IC ➔ 서해안고속도로 대천IC 진출 ➔ 대천항에서 안면도를 물밑으로 잇는 신비로운 **보령해저터널**(77번 국도)을 시원하게 드라이브하여 수산시장으로 직행합니다.<br>
-                            <span class="text-sky-650 font-semibold">(총 주행거리 약 85km / 주행 시간 약 1시간 15분 소요)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hanaro Mart Anmyeondo -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 17:45</span>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🛒 수산시장 바로 옆 하나로마트 최종 장보기</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">수산시장과 아주 가깝게 도보/차량 연계되는 **하나로마트 안면도지점**에 들러, 바베큐용 삼겹살과 숯불 소시지, 마실 알록달록 주류 및 각종 음료 등을 한 장바구니에 듬뿍 담습니다.</p>
-                    </div>
-                </div>
-
-                <!-- Resom check-in & Dinner -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm border-l-4 border-l-rose-400">
-                        <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 18:30</span>
-                        <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🏨 리솜 아일랜드 입실 & 바베큐·활어회 꿀맛 저녁 파티 🥩🐟</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">꽃지해수욕장의 가슴이 뻥 뚫리는 저녁 노을 일몰을 감상하며 아일랜드 리솜에 들어섭니다. 체크인 후, 노을 풍경과 함께 불맛 나는 야외 바베큐와 수산시장에서 떠온 싱싱한 회를 곁들여 JJ Company 최고의 럭셔리 저녁 시간을 보냅니다.</p>
-                        <div class="mt-2.5 bg-[#FFFDF7] border border-dashed border-[#FFCDB2] rounded-xl p-2.5 text-3xs text-[#8D6E63] leading-relaxed">
-                            <strong>🗺️ 구글맵 동선 노트:</strong> 마트에서 리조트 객실까지 차로 고작 10분 내외 거리입니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Late Night Snack -->
-                <div class="relative group">
-                    <span class="absolute -left-[35px] top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white border-4 border-[#A3E4D7] shadow-sm"></span>
-                    <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 hover:border-[#A3E4D7] transition-all shadow-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-2xs font-extrabold bg-[#EBFBF9] text-[#16A085] border border-[#A2E2D6] px-2.5 py-1 rounded-xl">🕒 21:30</span>
-                            <span class="text-3xs font-bold text-violet-500 bg-violet-50 px-2 py-0.5 rounded-full">야식 포장 룸파티 🍿</span>
-                        </div>
-                        <h4 class="text-sm font-bold text-[#4A3E3D]">🍺 리조트 내부 한신포차 또는 BBQ 치킨 야식 포장 룸파티</h4>
-                        <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">바깥 바람이 선선해지면 아일랜드 리솜 리조트 안에 매끄럽게 입점해 있는 **한신포차**의 매콤한 안주류나 **BBQ 치킨** 매장에서 바삭한 치킨을 테이크아웃해 객실 안으로 가져옵니다. 다 함께 모여 새벽까지 편안한 룸파티를 이어가며 둘째 날 밤을 환상적으로 마무리합니다.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- DAY 3 TIMELINE PANEL -->
-        <div id="panel-day3" class="tab-panel hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-[#E8DFD0] pb-3 mb-6">
-                <div>
-                    <h2 class="text-xl font-extrabold text-[#6E5044] flex items-center gap-2">
-                        <span class="w-3 h-6 bg-[#FFCDB2] rounded-full inline-block"></span>
-                        3일차: 안면도 해변 산책 및 시원한 해산 귀가길
-                    </h2>
-                    <p class="text-xs text-[#9E847A] mt-1">서해의 상쾌한 아침을 누비고 추억을 챙겨 복귀합니다 🐚</p>
-                </div>
-                <span class="mt-2 sm:mt-0 text-3xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-3 py-1.5 rounded-xl">
-                    🚗 복귀지: 경남 진주시
-                </span>
-            </div>
-
-            <div class="relative border-l-4 border-dashed border-[#F0E4D2] ml-4 md:ml-6 pl-6 md:pl-8 space-y-6">
-                <!-- Breakfast -->
-                <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 shadow-sm">
-                    <span class="text-2xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-2.5 py-1 rounded-xl">🕒 10:00</span>
-                    <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🍜 상쾌한 모닝 속풀이 해장</h4>
-                    <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">시원한 바다 파도 소리를 들으며 전날 밤 쌓인 숙취를 날려줄 개운한 라면 브런치로 상쾌하게 시작합니다.</p>
-                </div>
-
-                <!-- Check-out -->
-                <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 shadow-sm">
-                    <span class="text-2xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-2.5 py-1 rounded-xl">🕒 11:00</span>
-                    <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🔑 아일랜드 리솜 최종 퇴실</h4>
-                    <p class="text-xs text-[#7A645A] mt-1">객실 비품 및 카드 키를 최종 반납하고 로비에서 마지막 추억 컷 촬영!</p>
-                </div>
-
-                <!-- Ocean Cafe -->
-                <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 shadow-sm">
-                    <span class="text-2xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-2.5 py-1 rounded-xl">🕒 11:30</span>
-                    <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🍹 안면도 해변가 오션뷰 카페 여유</h4>
-                    <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">시원한 아아를 마시며 이번 JJ Company 엠티 인생샷 피드를 정리합니다.</p>
-                </div>
-
-                <!-- Gegukji Lunch -->
-                <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 shadow-sm">
-                    <span class="text-2xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-2.5 py-1 rounded-xl">🕒 13:00</span>
-                    <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🦀 안면도 명물 게국지 정식 점심 만찬</h4>
-                    <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">안면도의 명품 로컬 푸드! 시원하고 칼칼한 꽃게와 김치/배추가 우러난 원조 게국지 국물로 엠티의 마지막 만찬을 든든히 먹습니다.</p>
-                </div>
-
-                <!-- Jinju Return -->
-                <div class="bg-white border-2 border-[#F3EDE2] rounded-2xl p-5 shadow-sm border-l-4 border-l-rose-400">
-                    <span class="text-2xs font-extrabold bg-[#FFF4EE] text-[#D4A373] border border-[#FCD5C0] px-2.5 py-1 rounded-xl">🕒 14:30</span>
-                    <h4 class="text-sm font-bold text-[#4A3E3D] mt-2">🚗 무사 안녕 기원 진주로의 해산길</h4>
-                    <p class="text-xs text-[#7A645A] mt-1 leading-relaxed">2박 3일의 역대급 추억 앨범을 스마트폰 가득 장착한 뒤, 졸음 번쩍 껌을 나눠 씹으며 출발지인 경남 진주를 향해 조심조심 복귀 주행을 시작합니다.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- BBQ CALCULATOR PANEL -->
-        <div id="panel-bbq" class="tab-panel hidden space-y-6">
-            <div class="border-b-2 border-[#E8DFD0] pb-3">
-                <h2 class="text-xl font-extrabold text-[#6E5044] flex items-center gap-2">
-                    <span class="w-3 h-6 bg-[#FFE5A3] rounded-full inline-block"></span>
-                    🥩 M.T. 식기 & 바베큐 장보기 영수증
-                </h2>
-                <p class="text-xs text-[#9E847A] mt-1">남거나 버리는 일 없도록 4인부터 실시간으로 양을 뚝딱 맞춥니다!</p>
-            </div>
-
-            <!-- Config Grid Box -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- 1. People count -->
-                <div class="bg-white border-2 border-[#F3EDE2] p-5 rounded-3xl flex flex-col justify-between shadow-sm">
-                    <div>
-                        <h4 class="text-2xs font-bold text-[#E76F51] uppercase tracking-wider mb-1">1. 함께 먹을 요정 멤버 수</h4>
-                        <p class="text-[10px] text-stone-400 mb-3">M.T.에 함께하는 총멤버 수</p>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <button onclick="changePeople(-1)" class="w-10 h-10 rounded-xl bg-[#FCF6F0] border-2 border-[#EBE3D5] flex items-center justify-center font-bold hover:bg-[#F5EFE6] text-[#E76F51] bouncy-hover">-</button>
-                        <span id="bbq-people-num" class="flex-1 text-center font-black text-xl text-[#4A3E3D]">4명</span>
-                        <button onclick="changePeople(1)" class="w-10 h-10 rounded-xl bg-[#FCF6F0] border-2 border-[#EBE3D5] flex items-center justify-center font-bold hover:bg-[#F5EFE6] text-[#E76F51] bouncy-hover">+</button>
-                    </div>
-                </div>
-
-                <!-- 2. Appetite select -->
-                <div class="bg-white border-2 border-[#F3EDE2] p-5 rounded-3xl flex flex-col justify-between shadow-sm">
-                    <div>
-                        <h4 class="text-2xs font-bold text-[#16A085] uppercase tracking-wider mb-1">2. 고기 식성 수준</h4>
-                        <p class="text-[10px] text-stone-400 mb-3">평소 고기를 얼마나 먹나요?</p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1 bg-[#F4EDE2] p-1 rounded-xl">
-                        <button onclick="setAppetite('light')" id="btn-app-light" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-[#FCF6F0] text-stone-600">소식 (200g)</button>
-                        <button onclick="setAppetite('normal')" id="btn-app-normal" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-[#16A085] text-white shadow-sm">보통 (300g)</button>
-                        <button onclick="setAppetite('heavy')" id="btn-app-heavy" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-[#FCF6F0] text-stone-600">대식 (400g)</button>
-                    </div>
-                </div>
-
-                <!-- 3. Alcohol select -->
-                <div class="bg-white border-2 border-[#F3EDE2] p-5 rounded-3xl flex flex-col justify-between shadow-sm">
-                    <div>
-                        <h4 class="text-2xs font-bold text-violet-500 uppercase tracking-wider mb-1">3. 술고래 주량 등급</h4>
-                        <p class="text-[10px] text-stone-400 mb-3">오늘 밤 분위기를 어떻게 돋울까요?</p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1 bg-[#F4EDE2] p-1 rounded-xl">
-                        <button onclick="setAlcohol('none')" id="btn-alc-none" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-[#FCF6F0] text-stone-600">논알콜🥤</button>
-                        <button onclick="setAlcohol('mild')" id="btn-alc-mild" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-violet-400 text-white shadow-sm">도란도란🥂</button>
-                        <button onclick="setAlcohol('heavy')" id="btn-alc-heavy" class="py-2 text-[10px] font-bold rounded-lg transition-all bg-[#FCF6F0] text-stone-600">불타게🔥</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Live Output Invoice Card -->
-            <div class="bg-[#FCF9F5] border-2 border-[#FFCDB2] p-6 rounded-3xl shadow-sm">
-                <h3 class="text-sm font-bold text-[#7D5A50] mb-4 flex items-center gap-1.5">
-                    📋 추천 마트 장보기 영수증 (실시간 계산 완료)
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Meat Info -->
-                    <div class="bg-white border-2 border-[#FFCCD5] p-4 rounded-2xl">
-                        <span class="text-2xs font-extrabold text-rose-500 uppercase block mb-1">🥓 정육 추천량</span>
-                        <div id="out-total-meat" class="text-lg font-black text-[#4A3E3D]">1.2 kg</div>
-                        <div class="mt-2 space-y-1 text-3xs text-[#7A645A]">
-                          <div class="flex justify-between border-b border-dashed pb-1">
-                            <span>🐷 삼겹살&목살 (70%)</span>
-                            <strong id="out-pork" class="text-rose-500">840 g</strong>
-                          </div>
-                          <div class="flex justify-between pt-1">
-                            <span>🐮 맛보기 갈비/특수 (30%)</span>
-                            <strong id="out-beef" class="text-rose-500">360 g</strong>
-                          </div>
-                        </div>
-                    </div>
-
-                    <!-- Alcohol/Drinks -->
-                    <div class="bg-white border-2 border-[#B5E2FA] p-4 rounded-2xl">
-                        <span class="text-2xs font-extrabold text-[#3D525C] uppercase block mb-1">🍶 주류 및 음료</span>
-                        <div id="out-drinks" class="text-lg font-black text-[#4A3E3D]">소주 4병 + 맥주 6캔</div>
-                        <p class="text-3xs text-stone-400 mt-1 leading-relaxed" id="drinks-tip">숙취해소제를 미리 마시고 도란도란 맛있는 안주와 함께 즐거운 대화를 이어가요!</p>
-                    </div>
-
-                    <!-- Extras -->
-                    <div class="bg-white border-2 border-[#EADFC9] p-4 rounded-2xl sm:col-span-2 shadow-inner">
-                        <span class="text-2xs font-extrabold text-amber-700 block mb-2">📦 필수 부재료 & 가공 식품</span>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-3xs text-[#4A3E3D] font-bold">
-                            <div class="bg-[#FCF6F0] p-2 rounded-xl text-center">
-                                <span class="block text-stone-400 text-[9px] mb-0.5">생수 용량</span>
-                                <strong id="out-water" class="text-[#E76F51]">6 리터</strong>
-                            </div>
-                            <div class="bg-[#FCF6F0] p-2 rounded-xl text-center">
-                                <span class="block text-stone-400 text-[9px] mb-0.5">해장 라면</span>
-                                <strong id="out-ramyeon" class="text-[#E76F51]">5 봉지</strong>
-                            </div>
-                            <div class="bg-[#FCF6F0] p-2 rounded-xl text-center">
-                                <span class="block text-stone-400 text-[9px] mb-0.5">포장 김치</span>
-                                <strong id="out-kimchi" class="text-[#E76F51]">400 g</strong>
-                            </div>
-                            <div class="bg-[#FCF6F0] p-2 rounded-xl text-center">
-                                <span class="block text-stone-400 text-[9px] mb-0.5">따끈 햇반</span>
-                                <strong id="out-rice" class="text-[#E76F51]">5 개입</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- AI TOUR ASSISTANT PANEL -->
-        <div id="panel-ai" class="tab-panel hidden space-y-6">
-            <div class="border-b-2 border-[#E8DFD0] pb-3">
-                <h2 class="text-xl font-extrabold text-[#6E5044] flex items-center gap-2">
-                    <span class="w-3 h-6 bg-violet-300 rounded-full inline-block"></span>
-                     Fairy 요정 비서실 Hub
-                </h2>
-                <p class="text-xs text-[#9E847A] mt-1">Gemini 가이드 요정이 진주 출발 최적 고속도로 경로 및 에코리움 숨은 팁을 상담해 줍니다.</p>
-            </div>
-
-            <div class="bg-white border-2 border-[#F3EDE2] p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs shadow-sm">
-                <div>
-                    <strong class="text-violet-600 block mb-0.5">Gemini 마법 스톤 장착 (기본 주입 완료)</strong>
-                    <span class="text-stone-400 text-[10px]">지정 키가 내장되어 있어 즉시 마법의 질문을 물어볼 수 있어요! 🔮</span>
-                </div>
-                <input type="password" id="api-key-input" placeholder="Gemini API Key 입력" class="bg-[#FCF6F0] border-2 border-[#F0E4D2] rounded-xl px-3 py-2 text-2xs text-[#4A3E3D] focus:outline-none focus:border-violet-300 min-w-[210px]">
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Game Sidebar -->
-                <div class="lg:col-span-5 bg-white border-2 border-[#F3EDE2] p-5 rounded-3xl flex flex-col justify-between shadow-sm space-y-4">
-                    <div>
-                        <h3 class="text-xs font-black text-[#4A3E3D] mb-1">🎮 레크레이션 보따리 메이커</h3>
-                        <p class="text-stone-400 text-[10px]">한옥 거실이나 리솜 안방에서 즐길 대유잼 게임을 조합해 보세요.</p>
-                        
-                        <div class="space-y-3 mt-4">
-                            <select id="game-vibe-select" class="w-full bg-[#FCF6F0] border-2 border-[#F0E4D2] rounded-xl px-3 py-2 text-xs text-[#4A3E3D] focus:outline-none focus:border-violet-300 font-medium">
-                                <option value="drinking">🍻 주파수 연동! 대유잼 술자리 안주 게임</option>
-                                <option value="brain">🧠 마루바닥 추리 대결 두뇌 서바이벌</option>
-                            </select>
-                            <select id="game-time-select" class="w-full bg-[#FCF6F0] border-2 border-[#F0E4D2] rounded-xl px-3 py-2 text-xs text-[#4A3E3D] focus:outline-none focus:border-violet-300 font-medium">
-                                <option value="short">⚡ 10분 컷 순삭 스피드 내기</option>
-                                <option value="mid">🕰️ 30분 몰입형 딥 보드 룰</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button onclick="triggerGameGenerator()" id="btn-generate-game" class="w-full bg-violet-400 hover:bg-violet-500 text-white font-black text-xs py-3 rounded-xl bouncy-hover shadow-sm">
-                        ✨ 게임 규칙 연성하기
-                    </button>
-                </div>
-
-                <!-- Chat Box -->
-                <div class="lg:col-span-7 bg-white border-2 border-[#F3EDE2] rounded-3xl overflow-hidden flex flex-col h-[400px] shadow-sm">
-                    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FCFBF7] scrollbar-none">
-                        <div class="flex flex-col items-start max-w-[85%]">
-                            <span class="text-[9px] text-stone-400 font-bold mb-0.5">요정 비서 🧚‍♀️</span>
-                            <div class="bg-white border-2 border-[#F3EDE2] text-xs text-[#4A3E3D] p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
-                                어서 오세요! <strong>경남 진주</strong>에서 출발해 <strong>익산 고도한옥</strong>과 <strong>서천 에코리움</strong>, 그리고 <strong>태안 아일랜드 리솜 룸파티</strong>까지 설계된 JJ Company 가이드 요정이에요! 🗺️✨ 경로, 맛집, 노을 명소 등 궁금하신 점을 가볍게 여쭤봐 주세요! 💕
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="px-3 py-1.5 border-t border-[#F3EDE2] bg-[#FFF9F5] flex gap-1.5 overflow-x-auto scrollbar-none">
-                        <button onclick="sendQuickQuery('안면도 수산시장에서 요새 7월에 가장 저렴하고 쫄깃하게 먹을 수 있는 대표 횟감 물고기 종류 추천해줘!')" class="flex-shrink-0 bg-white hover:bg-violet-50 text-stone-600 border px-2 py-1 rounded-lg text-[9px] font-bold">🐟 7월 안면도 제철 활어회</button>
-                        <button onclick="sendQuickQuery('서해안 고속도로 타고 가다가 서천 에코리움 근처에서 가볍게 들러볼 만한 예쁜 갈대밭이나 금강 뷰 포인트가 있나요?')" class="flex-shrink-0 bg-white hover:bg-[#EDE9FE] text-stone-600 hover:text-violet-600 border-2 border-[#F3EDE2] px-3 py-1.5 rounded-xl text-3xs font-bold bouncy-hover">🌾 금강하구둑 조망 명소</button>
-                    </div>
-
-                    <form id="chat-input-form" class="p-2 border-t-2 border-[#F3EDE2] bg-white flex gap-1.5">
-                        <input type="text" id="chat-box-text" placeholder="요정 비서에게 동선 가이드를 물어보세요..." required class="flex-1 bg-[#FCF6F0] border-2 border-[#F0E4D2] rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-violet-300">
-                        <button type="submit" class="bg-violet-400 hover:bg-violet-500 text-white font-black text-2xs px-4 rounded-xl">송신</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Game Result Display -->
-            <div id="game-output-card" class="hidden bg-white border-2 border-violet-200 p-5 rounded-3xl shadow-sm">
-                <div id="game-result-body" class="text-xs text-[#7A645A] leading-relaxed whitespace-pre-wrap font-medium"></div>
-            </div>
-        </div>
-
-    </main>
-
-    <script>
-        // API 기본 주입 완료
-        const defaultApiKey = 'AIzaSyBpgJ8uvrSNxvDgys91kdVJahIVFRQ7DEU';
-
-        // BBQ config state
-        let configPeople = 4;
-        let configAppetite = 'normal';
-        let configAlcohol = 'mild';
-
-        // Toast Helper
-        function triggerToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.innerText = message;
-            toast.classList.remove('hidden');
-            
-            // force layout reflow
-            toast.offsetHeight;
-            
-            toast.classList.remove('opacity-0', 'translate-y-10');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-10');
-                setTimeout(() => {
-                    toast.classList.add('hidden');
-                }, 300);
-            }, 3000);
+        let avgDays = 0;
+        if (count > 0) {
+          const sumDays = items.reduce((acc, cur) => acc + Number(cur.처리기한일), 0);
+          avgDays = (sumDays / count).toFixed(1);
+          // 소수점이 .0 이면 정수로 표기
+          if (avgDays.endsWith('.0')) avgDays = Math.round(avgDays);
         }
 
-        // TAB SYSTEM (Simplified with checklist removed)
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+        const theme = categoryTheme[cat] || { bg: 'bg-slate-50', text: 'text-slate-700', border: 'border-slate-200', icon: 'fa-folder' };
 
-            const tabs = ['day1', 'day2', 'day3', 'bbq', 'ai'];
-            tabs.forEach(t => {
-                const btn = document.getElementById(`btn-${t}`);
-                if (btn) {
-                    if (t === 'ai') {
-                        btn.className = "tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-violet-500 hover:bg-violet-100/50";
-                    } else {
-                        btn.className = "tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 text-[#7A645A] hover:bg-[#FAF7F2]";
-                    }
-                }
-            });
+        const cardHtml = `
+          <div onclick="selectCategoryFilter('${cat}')" 
+               class="cursor-pointer bg-white rounded-xl p-5 border ${theme.border} shadow-sm hover:shadow-md transition-all duration-200 group flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center justify-center p-2.5 ${theme.bg} ${theme.text} rounded-lg text-lg group-hover:scale-110 transition-transform">
+                <i class="fa-solid ${theme.icon}"></i>
+              </span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${count > 0 ? 'bg-slate-100 text-slate-700' : 'bg-slate-50 text-slate-400'}">
+                ${count}건
+              </span>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 text-base mb-1 group-hover:text-blue-600 transition-colors">${cat}</h3>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+                <span>평균 처리기한</span>
+                <span class="font-bold ${theme.text} text-sm">${count > 0 ? avgDays + '일' : '-'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    }
 
-            const activeBtn = document.getElementById(`btn-${tabId}`);
-            if (activeBtn) {
-                if (tabId === 'ai') {
-                    activeBtn.className = "tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 bg-violet-400 text-white shadow-md transform scale-102";
-                } else if (tabId === 'bbq') {
-                    activeBtn.className = "tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 bg-[#FFE5A3] text-[#7D5A50] shadow-md transform scale-102";
-                } else {
-                    activeBtn.className = "tab-btn flex-1 min-w-[100px] py-3 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1 bg-[#FFB4A2] text-white shadow-md transform scale-102";
-                }
-            }
-        }
+    // 민원서비스 데이터 테이블 렌더링
+    function renderTable(data) {
+      const tbody = document.getElementById('servicesTableBody');
+      const noResults = document.getElementById('noResultsMessage');
+      tbody.innerHTML = '';
 
-        // BBQ CALCULATOR LOGIC
-        function changePeople(val) {
-            configPeople = Math.max(1, configPeople + val);
-            document.getElementById('bbq-people-num').innerText = `${configPeople}명`;
-            runBbqCalculations();
-        }
+      if (data.length === 0) {
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        noResults.classList.add('hidden');
+      }
 
-        function setAppetite(type) {
-            configAppetite = type;
-            const buttons = ['light', 'normal', 'heavy'];
-            buttons.forEach(b => {
-                const btn = document.getElementById(`btn-app-${b}`);
-                if (b === type) {
-                    btn.className = "py-2 text-[10px] font-bold rounded-lg bg-[#16A085] text-white shadow-sm";
-                } else {
-                    btn.className = "py-2 text-[10px] font-bold rounded-lg text-stone-500 hover:text-stone-800 bg-[#FCF6F0]";
-                }
-            });
-            runBbqCalculations();
-        }
+      data.forEach(item => {
+        const theme = categoryTheme[item.민원분야] || { bg: 'bg-slate-50', text: 'text-slate-700' };
+        const isOnline = item.온라인처리 === '가능';
 
-        function setAlcohol(type) {
-            configAlcohol = type;
-            const buttons = ['none', 'mild', 'heavy'];
-            buttons.forEach(b => {
-                const btn = document.getElementById(`btn-alc-${b}`);
-                if (b === type) {
-                    btn.className = "py-2 text-[10px] font-bold rounded-lg bg-violet-400 text-white shadow-sm";
-                } else {
-                    btn.className = "py-2 text-[10px] font-bold rounded-lg text-stone-500 hover:text-stone-800 bg-[#FCF6F0]";
-                }
-            });
-            runBbqCalculations();
-        }
+        const row = `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3.5 px-4 font-mono font-medium text-xs text-slate-500">${item.서비스ID}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${item.서비스명}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${theme.bg} ${theme.text}">
+                ${item.민원분야}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-slate-600">${item.소관기관}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${isOnline ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                <i class="fa-solid ${isOnline ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-slate-400'} mr-1"></i>
+                ${item.온라인처리}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-800">${item.처리기한일}일</td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-800">${item.수수료.toLocaleString()}원</td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML('beforeend', row);
+      });
+    }
 
-        function runBbqCalculations() {
-            let mult = 300;
-            if (configAppetite === 'light') mult = 200;
-            if (configAppetite === 'heavy') mult = 400;
+    // 필터링 메인 로직 (결과 N건 동적 반영)
+    function filterData() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const selectedCategory = document.getElementById('categorySelect').value;
+      const selectedAgency = document.getElementById('agencySelect').value;
+      const selectedOnline = document.getElementById('onlineSelect').value;
 
-            const totalMeat = configPeople * mult;
-            const pork = Math.round(totalMeat * 0.7);
-            const beef = Math.round(totalMeat * 0.3);
+      const filtered = rawData.filter(item => {
+        const matchQuery = !query || 
+          item.서비스명.toLowerCase().includes(query) ||
+          item.민원분야.toLowerCase().includes(query) ||
+          item.소관기관.toLowerCase().includes(query) ||
+          item.서비스ID.toLowerCase().includes(query);
 
-            document.getElementById('out-total-meat').innerText = `${(totalMeat / 1000).toFixed(1)} kg`;
-            document.getElementById('out-pork').innerText = `${pork} g`;
-            document.getElementById('out-beef').innerText = `${beef} g`;
+        const matchCategory = !selectedCategory || item.민원분야 === selectedCategory;
+        const matchAgency = !selectedAgency || item.소관기관 === selectedAgency;
+        const matchOnline = !selectedOnline || item.온라인처리 === selectedOnline;
 
-            let drinksStr = "달달 무알콜 탄산/과일주스 가득 🍋";
-            if (configAlcohol === 'mild') {
-                drinksStr = `🍾 소주 ${Math.round(configPeople * 1)}병 + 🍺 맥주 ${Math.round(configPeople * 1.5)}캔`;
-            } else if (configAlcohol === 'heavy') {
-                drinksStr = `🍾 소주 ${Math.round(configPeople * 2)}병 + 🍺 맥주 ${Math.round(configPeople * 3)}캔`;
-            }
-            document.getElementById('out-drinks').innerText = drinksStr;
+        return matchQuery && matchCategory && matchAgency && matchOnline;
+      });
 
-            document.getElementById('out-water').innerText = `${(configPeople * 1.5).toFixed(1)} 리터`;
-            document.getElementById('out-ramyeon').innerText = `${Math.round(configPeople * 1.2)} 봉지`;
-            document.getElementById('out-rice').innerText = `${Math.round(configPeople * 1.2)} 개입`;
-            document.getElementById('out-kimchi').innerText = `${configPeople * 100} g`;
-        }
+      // "결과 N건" 표기 업데이트
+      document.getElementById('resultCount').textContent = filtered.length;
+      
+      // 카드 및 테이블 업데이트
+      renderCategoryCards(filtered);
+      renderTable(filtered);
+    }
 
-        // ==========================================
-        // AI ASSISTANT HUB INTEGRATION
-        // ==========================================
-        async function triggerGeminiCall(promptText, systemText) {
-            const typedKey = document.getElementById('api-key-input').value.trim() || defaultApiKey;
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${typedKey}`;
-            const response = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: promptText }] }],
-                    systemInstruction: systemText ? { parts: [{ text: systemText }] } : undefined
-                })
-            });
-            if(!response.ok) throw new Error("Key Error or Network Error");
-            return await response.json();
-        }
+    // 카테고리 카드 직접 클릭시 해당 분야 선택
+    function selectCategoryFilter(categoryName) {
+      const catSelect = document.getElementById('categorySelect');
+      if (catSelect.value === categoryName) {
+        catSelect.value = ''; // 이미 선택되어 있으면 해제
+      } else {
+        catSelect.value = categoryName;
+      }
+      filterData();
+    }
 
-        document.getElementById('chat-input-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const box = document.getElementById('chat-box-text');
-            const txt = box.value.trim();
-            if(!txt) return;
-            box.value = '';
-            await processChatMessage(txt);
-        });
-
-        async function sendQuickQuery(q) { await processChatMessage(q); }
-
-        async function processChatMessage(text) {
-            const chatBox = document.getElementById('chat-messages');
-            chatBox.innerHTML += `<div class="flex flex-col items-end max-w-[85%] ml-auto"><span class="text-[9px] text-stone-400 font-bold mb-0.5">You 👩‍🚀</span><div class="bg-[#FFB4A2] text-white text-xs p-3 rounded-2xl rounded-tr-none shadow-sm">${text}</div></div>`;
-            chatBox.scrollTop = chatBox.scrollHeight;
-
-            const loaderId = `loader-${Date.now()}`;
-            chatBox.innerHTML += `<div id="${loaderId}" class="flex flex-col items-start max-w-[85%]"><span class="text-[9px] text-stone-400 font-bold mb-0.5">요정 비서 🧚‍♀️</span><div class="bg-white border-2 border-[#F3EDE2] text-stone-400 p-3 rounded-2xl rounded-tl-none text-xs flex gap-1"><span class="animate-bounce">●</span><span class="animate-bounce" style="animation-delay:0.1s">●</span><span>경로 연산중..</span></div></div>`;
-            chatBox.scrollTop = chatBox.scrollHeight;
-
-            const system = "너는 JJ Company M.T. 전문 귀여운 파스텔 요정 비서야. 진주시에서 출발해 익산 보석박물관, 군산 한일옥(확정), 서천 생태원 에코리움, 안면도 수산시장 횟감 포장 꿀동선 가이드를 가르쳐주고, 밤에 리솜 아일랜드 내부 한신포차와 BBQ치킨 야식 조화의 낭만을 신나게 대답해줘.";
-            
-            try {
-                const data = await triggerGeminiCall(text, system);
-                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "요정이 졸고있어요!";
-                document.getElementById(loaderId).remove();
-                chatBox.innerHTML += `<div class="flex flex-col items-start max-w-[85%]"><span class="text-[9px] text-stone-400 font-bold mb-0.5">요정 비서 🧚‍♀️</span><div class="bg-white border-2 border-[#F3EDE2] text-xs text-[#4A3E3D] p-3 rounded-2xl rounded-tl-none whitespace-pre-wrap leading-relaxed shadow-sm">${reply}</div></div>`;
-            } catch(e) {
-                document.getElementById(loaderId).remove();
-                chatBox.innerHTML += `<div class="flex flex-col items-start max-w-[85%]"><span class="text-[9px] text-stone-400 font-bold mb-0.5">요정 비서 🧚‍♀️</span><div class="bg-rose-50 border border-rose-200 text-xs text-rose-700 p-3 rounded-2xl rounded-tl-none shadow-sm">마법 스톤 API Key를 연동해 주세요! 혹은 인터넷 연결 상태를 점검해 보세요. 💕</div></div>`;
-            }
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
-
-        async function triggerGameGenerator() {
-            const v = document.getElementById('game-vibe-select').value;
-            const t = document.getElementById('game-time-select').value;
-            const btn = document.getElementById('btn-generate-game');
-            btn.innerText = "🔮 조제 중...";
-            btn.disabled = true;
-
-            const query = `분위기: ${v}, 시간조건: ${t}에 맞춰 엠티에서 할 수 있는 귀여운 레크레이션 게임을 기획 이름, 준비물, 규칙, 벌칙 순으로 요약해줘.`;
-            try {
-                const data = await triggerGeminiCall(query, "너는 세상에서 제일 예능감이 뛰어난 오락 부장 요정이야.");
-                const res = data.candidates?.[0]?.content?.parts?.[0]?.text || "실패!";
-                document.getElementById('game-result-body').innerText = res;
-                document.getElementById('game-output-card').classList.remove('hidden');
-                triggerToast("대유잼 레크레이션 카드 기획안이 아래에 배달되었습니다! 🎮");
-            } catch(e) {
-                triggerToast("상단 마법 스톤에 개인 API 키를 입력하시면 대유잼 레크리에이션 기획안이 소환됩니다! 🎮");
-            } finally {
-                btn.innerText = "✨ 게임 규칙 연성하기";
-                btn.disabled = false;
-            }
-        }
-
-        window.onload = function() { 
-            switchTab('day1'); 
-            runBbqCalculations();
-        };
-    </script>
+    // 필터 초기화
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categorySelect').value = '';
+      document.getElementById('agencySelect').value = '';
+      document.getElementById('onlineSelect').value = '';
+      filterData();
+    }
+  </script>
 </body>
 </html>
