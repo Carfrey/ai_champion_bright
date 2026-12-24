@@ -1,1 +1,1 @@
-# AI챔피언 - 블루
+# JJ's showcase
