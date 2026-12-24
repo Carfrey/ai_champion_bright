@@ -1,537 +1,352 @@
+html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>행정안전부 민원서비스 포털</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Google Fonts: Noto Sans KR -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', 'sans-serif'],
-          },
-          colors: {
-            gov: {
-              blue: '#003366',
-              lightblue: '#0066cc',
-              accent: '#2563eb',
-              bg: '#f8fafc',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>남해 보리암 일출 여행 일정</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter 대체 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        dawn: {
+                            950: '#0b1120',
+                            900: '#111827',
+                            800: '#1e293b',
+                            amber: '#f59e0b',
+                            orange: '#fb923c',
+                            gold: '#fcd34d'
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  </script>
+    </script>
+    <style>
+        /* 화사한 일출 감성 그라데이션 배경 */
+        body {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 35%, #fef3c7 65%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        .sunrise-glow {
+            background: radial-gradient(circle at 80% 0%, rgba(251, 146, 60, 0.3) 0%, rgba(253, 224, 71, 0.2) 35%, transparent 70%);
+        }
+        .checkbox-custom:checked + label {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="text-slate-800 font-sans antialiased selection:bg-orange-400 selection:text-white">
 
-  <!-- 헤더 영역 -->
-  <header class="bg-gov-blue text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-m max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="bg-white text-gov-blue p-2 rounded-lg font-bold text-xl">
-          <i class="fa-solid font-bold fa-landmark"></i>
+    <!-- 상단 따뜻한 햇살 빛 효과 -->
+    <div class="sunrise-glow fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 메인 컨테이너 -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+
+        <!-- 헤더 섹션 -->
+        <header class="text-center space-y-4 bg-white/80 backdrop-blur-md border border-orange-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-orange-200/40">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-600 text-xs sm:text-sm font-semibold">
+                <span>🌅</span>
+                <span>2026년 12월 27일 (일요일)</span>
+            </div>
+            
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500">
+                남해 보리암 일출 여행 일정
+            </h1>
+            
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+                진주 옥봉 LH에서 출발해 사천읍 덕진봄아파트에서 친구를 픽업하여 떠나는 화사한 일출 & 삼천포 아침 식사 코스입니다.
+            </p>
+
+            <!-- 핵심 요약 카드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-left">
+                <div class="bg-orange-50/80 border border-orange-100 rounded-2xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg shrink-0">🚗</div>
+                    <div>
+                        <p class="text-xs text-slate-500">출발 / 경유</p>
+                        <p class="text-sm font-bold text-slate-800">옥봉 LH → 덕진봄</p>
+                    </div>
+                </div>
+                <div class="bg-orange-50/80 border border-orange-100 rounded-2xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">⏰</div>
+                    <div>
+                        <p class="text-xs text-slate-500">출발 시각</p>
+                        <p class="text-sm font-bold text-amber-600">오전 05:15</p>
+                    </div>
+                </div>
+                <div class="bg-orange-50/80 border border-orange-100 rounded-2xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-500 flex items-center justify-center text-lg shrink-0">☀️</div>
+                    <div>
+                        <p class="text-xs text-slate-500">예상 일출 시각</p>
+                        <p class="text-sm font-bold text-rose-500">오전 07:32</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 상세 타임라인 섹션 -->
+        <section class="bg-white/80 backdrop-blur-md border border-orange-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-orange-200/30">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-800">
+                    <span class="text-orange-500">⏰</span> 상세 타임라인
+                </h2>
+                <span class="text-xs font-medium text-orange-600 bg-orange-100 px-3 py-1 rounded-full border border-orange-200">만차 대비 제외 기준</span>
+            </div>
+
+            <!-- 타임라인 리스트 -->
+            <div id="timeline-container" class="relative border-l-2 border-orange-200 ml-3 sm:ml-4 space-y-6 pb-2">
+                <!-- JavaScript로 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 아침 식사 옵션 섹션 -->
+        <section class="bg-white/80 backdrop-blur-md border border-orange-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-orange-200/30 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-800">
+                    <span class="text-orange-500">🍲</span> 아침 식사 옵션 (삼천포 대방동)
+                </h2>
+                <span class="text-xs text-slate-500">두 곳이 바로 맞은편에 위치해 있어 당일 취향껏 선택 가능!</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 옵션 1: 시락 -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-orange-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-800">옵션 1</span>
+                            <span class="text-xs text-slate-500">보리암에서 약 35~40분</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">시락</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 flex items-start gap-1.5">
+                            <span class="shrink-0">📍</span>
+                            <span>경남 사천시 대방1길 13 1층</span>
+                        </p>
+                    </div>
+                    <p class="text-xs text-orange-700 bg-white/70 rounded-xl p-2.5 border border-orange-100">
+                        일출 후 얼었던 몸을 따뜻하게 녹여주는 구수하고 든든한 시락국 정식
+                    </p>
+                </div>
+
+                <!-- 옵션 2: 대방돼지국밥 -->
+                <div class="bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200/80 rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:shadow-md transition-shadow">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200/80 text-rose-800">옵션 2</span>
+                            <span class="text-xs text-slate-500">보리암에서 약 35~40분</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">대방돼지국밥</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 flex items-start gap-1.5">
+                            <span class="shrink-0">📍</span>
+                            <span>경남 사천시 대방1길 12</span>
+                        </p>
+                    </div>
+                    <p class="text-xs text-rose-700 bg-white/70 rounded-xl p-2.5 border border-rose-100">
+                        진하고 뜨끈한 국물로 새벽 산행의 피로를 한 번에 날려주는 국밥 한 그릇
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 꿀팁 & 준비물 체크리스트 2단 그리드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- 꿀팁 섹션 -->
+            <section class="bg-white/80 backdrop-blur-md border border-orange-200/80 rounded-3xl p-6 shadow-xl shadow-orange-200/30 space-y-4">
+                <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2 text-slate-800">
+                    <span class="text-orange-500">💡</span> 산행 및 운전 꿀팁
+                </h2>
+                
+                <div class="space-y-3 text-sm text-slate-600">
+                    <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-100">
+                        <h3 class="font-bold text-orange-600 mb-1">1. 주차장 내비게이션 검색</h3>
+                        <p class="leading-relaxed">목적지를 <strong class="text-slate-800">'보리암 복곡 제2주차장'</strong>으로 설정하면 정상 부근까지 차로 편하게 이동할 수 있습니다.</p>
+                    </div>
+                    <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-100">
+                        <h3 class="font-bold text-orange-600 mb-1">2. 방한 및 야간 보행</h3>
+                        <p class="leading-relaxed">바닷바람이 강해 체감 온도가 영하권으로 매우 춥습니다. 07시 전후에는 어두우므로 보행 시 사용할 <strong class="text-slate-800">손전등·휴대폰 플래시</strong>를 꼭 챙기세요.</p>
+                    </div>
+                    <div class="bg-orange-50/70 rounded-2xl p-4 border border-orange-100">
+                        <h3 class="font-bold text-orange-600 mb-1">3. 겨울철 새벽 운전 주의</h3>
+                        <p class="leading-relaxed">창선·삼천포대교와 보리암 진입 산길(복곡재)은 급커브가 많고 새벽에 <strong class="text-slate-800">블랙아이스(도로 살얼음)</strong>가 생길 수 있으니 서행하세요.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 준비물 체크리스트 -->
+            <section class="bg-white/80 backdrop-blur-md border border-orange-200/80 rounded-3xl p-6 shadow-xl shadow-orange-200/30 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2 text-slate-800">
+                            <span class="text-orange-500">🎒</span> 준비물 체크리스트
+                        </h2>
+                        <span id="checklist-progress" class="text-xs font-bold text-orange-600 bg-orange-100 px-2.5 py-1 rounded-full">0 / 6</span>
+                    </div>
+
+                    <div id="checklist-container" class="space-y-2.5">
+                        <!-- JavaScript로 동적 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 복사 버튼 -->
+                <div class="pt-2">
+                    <button id="copy-btn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-400 via-amber-400 to-rose-400 hover:from-orange-500 hover:to-rose-500 text-white font-bold text-sm shadow-lg shadow-orange-200 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>📋</span> 친구에게 보낼 일정 텍스트 복사
+                    </button>
+                </div>
+            </section>
         </div>
-        <div>
-          <h1 class="text-lg font-bold tracking-tight">행정안전부 민원서비스 혁신 포털</h1>
-          <p class="text-xs text-blue-200 hidden sm:block">시민 중심의 디지털 민원 서비스 통합 관리</p>
-        </div>
-      </div>
-      <div class="flex items-center space-x-2 text-sm">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-          <span class="w-2 h-2 mr-1.5 bg-blue-500 rounded-full animate-ping"></span>
-          실시간 연동 중
-        </span>
-      </div>
+
+        <!-- 푸터 -->
+        <footer class="text-center text-xs text-slate-500 pt-2 pb-6">
+            <p>안전하고 따뜻한 남해 보리암 일출 여행 되세요! 🌅</p>
+        </footer>
+
+    </main>
+
+    <!-- 토스트 메시지 박스 (alert 대신 사용) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+        <span>✅</span>
+        <span id="toast-message">일정이 클립보드에 복사되었습니다!</span>
     </div>
-  </header>
 
-  <!-- 메인 컨테이너 -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <script>
+        // 타임라인 데이터
+        const timelineData = [
+            { time: "05:15", title: "진주 옥봉 LH 출발", desc: "사천읍 덕진봄아파트로 이동 (약 25~30분)", badge: "출발", highlight: false },
+            { time: "05:45", title: "사천읍 덕진봄아파트 도착 및 친구 픽업", desc: "바로 출발할 수 있도록 도착 5분 전 미리 연락 권장", badge: "경유", highlight: false },
+            { time: "05:50", title: "남해 보리암(복곡 제2주차장)으로 출발", desc: "창선·삼천포대교 경유 (약 1시간 ~ 1시간 5분)", badge: "이동", highlight: false },
+            { time: "06:55", title: "복곡 제2주차장(상부 주차장) 도착 및 주차", desc: "방한 용품 착용 후 바로 도보 이동 준비", badge: "도착", highlight: false },
+            { time: "07:00", title: "보리암으로 도보 이동 시작", desc: "계단 및 오르막길 약 15~20분 소요 (손전등 필수)", badge: "산행", highlight: false },
+            { time: "07:20", title: "보리암 도착 및 일출 대기", desc: "해수관음상 앞 또는 전망대 (일출 12분 전 도착)", badge: "대기", highlight: false },
+            { time: "07:32", title: "🌅 일출 감상 및 사진 촬영", desc: "12월 말 남해 기준 일출 예정 시각", badge: "하이라이트", highlight: true },
+            { time: "08:15", title: "하산 시작 (복곡 제2주차장 이동)", desc: "내려가는 길 약 15분 소요", badge: "하산", highlight: false },
+            { time: "08:30", title: "아침 식사 장소(삼천포 대방동)로 이동", desc: "창선·삼천포대교 경유 (약 35~40분 소요)", badge: "이동", highlight: false },
+            { time: "09:10", title: "🍲 아침 식사 (시락 / 대방돼지국밥 택 1)", desc: "경남 사천시 대방1길 13(시락) 또는 12(대방돼지국밥)", badge: "식사", highlight: false }
+        ];
 
-    <!-- 카드뉴스 섹션 (외부 리소스 임베드 필수 요구사항 구현) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-newspaper text-gov-lightblue"></i>
-            민원서비스 혁신 주요 소식 (카드뉴스)
-          </h2>
-          <p class="text-sm text-slate-500">디지털 정부 혁신 및 통합 민원 서비스 안내</p>
-        </div>
-        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">카드뉴스 5장 임베드 완료</span>
-      </div>
+        // 준비물 체크리스트 데이터
+        const checklistData = [
+            "두꺼운 패딩 · 목도리 · 장갑",
+            "핫팩 (주머니용 & 발난로)",
+            "보온병 (따뜻한 물/차/커피)",
+            "손전등 또는 휴대폰 플래시",
+            "보조배터리 (추위에 방전 대비)",
+            "미끄럼 방지 편한 운동화/등산화"
+        ];
 
-      <!-- 카드뉴스 갤러리 그리드 (최소 3장 이상 노출) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        <!-- 카드뉴스 #1 -->
-        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(1)">
-          <img src="카드뉴스1.png" id="cardImg1" onerror="handleCardImgError(this, 1)" alt="카드뉴스 1 - 민원 서비스 혁신" class="w-full h-auto object-cover aspect-square">
-          <div class="p-3 bg-white">
-            <span class="text-xs font-semibold text-blue-600">#1 혁신소식</span>
-            <h3 class="text-sm font-bold text-slate-800 truncate">민원 서비스 혁신</h3>
-          </div>
-        </div>
+        // DOM 요소 참조
+        const timelineContainer = document.getElementById('timeline-container');
+        const checklistContainer = document.getElementById('checklist-container');
+        const checklistProgress = document.getElementById('checklist-progress');
+        const copyBtn = document.getElementById('copy-btn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
 
-        <!-- 카드뉴스 #2 -->
-        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(2)">
-          <img src="카드뉴스2.png" id="cardImg2" onerror="handleCardImgError(this, 2)" alt="카드뉴스 2 - 정부24 고도화" class="w-full h-auto object-cover aspect-square">
-          <div class="p-3 bg-white">
-            <span class="text-xs font-semibold text-orange-600">#2 정부24</span>
-            <h3 class="text-sm font-bold text-slate-800 truncate">정부24 고도화</h3>
-          </div>
-        </div>
-
-        <!-- 카드뉴스 #3 -->
-        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(3)">
-          <img src="카드뉴스3.png" id="cardImg3" onerror="handleCardImgError(this, 3)" alt="카드뉴스 3 - AI 챗봇 도입" class="w-full h-auto object-cover aspect-square">
-          <div class="p-3 bg-white">
-            <span class="text-xs font-semibold text-emerald-600">#3 AI 서비스</span>
-            <h3 class="text-sm font-bold text-slate-800 truncate">AI 챗봇 도입</h3>
-          </div>
-        </div>
-
-        <!-- 카드뉴스 #4 -->
-        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(4)">
-          <img src="카드뉴스4.png" id="cardImg4" onerror="handleCardImgError(this, 4)" alt="카드뉴스 4 - 부처 간 연계" class="w-full h-auto object-cover aspect-square">
-          <div class="p-3 bg-white">
-            <span class="text-xs font-semibold text-purple-600">#4 시스템연계</span>
-            <h3 class="text-sm font-bold text-slate-800 truncate">부처 간 연계</h3>
-          </div>
-        </div>
-
-        <!-- 카드뉴스 #5 -->
-        <div class="group relative rounded-xl overflow-hidden shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-slate-900 cursor-pointer" onclick="openCardModal(5)">
-          <img src="카드뉴스5.png" id="cardImg5" onerror="handleCardImgError(this, 5)" alt="카드뉴스 5 - 만족도 조사" class="w-full h-auto object-cover aspect-square">
-          <div class="p-3 bg-white">
-            <span class="text-xs font-semibold text-amber-600">#5 만족도</span>
-            <h3 class="text-sm font-bold text-slate-800 truncate">시민 만족도 4.32점</h3>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 키워드 검색 및 필터링 섹션 -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-magnifying-glass text-gov-lightblue"></i>
-            민원서비스 검색 및 필터링
-          </h2>
-          <p class="text-sm text-slate-500">민원분야, 소관기관 및 키워드로 검색이 가능합니다.</p>
-        </div>
-
-        <!-- 검색 결과 N건 표시 영역 -->
-        <div id="searchCountBadge" class="self-start md:self-auto bg-blue-50 border border-blue-200 text-blue-800 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
-          <i class="fa-solid fa-list-check"></i>
-          <span>결과 <span id="resultCount" class="text-blue-600 text-base">22</span>건</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- 통합 검색어 입력 -->
-        <div>
-          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">키워드 검색 (서비스명/분야/기관)</label>
-          <div class="relative">
-            <input type="text" id="searchInput" placeholder="검색어를 입력하세요..." class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
-            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
-          </div>
-        </div>
-
-        <!-- 민원분야 필터 -->
-        <div>
-          <label for="categorySelect" class="block text-xs font-semibold text-slate-600 mb-1">민원분야 선택</label>
-          <select id="categorySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
-            <option value="">전체 분야</option>
-          </select>
-        </div>
-
-        <!-- 소관기관 필터 -->
-        <div>
-          <label for="agencySelect" class="block text-xs font-semibold text-slate-600 mb-1">소관기관 선택</label>
-          <select id="agencySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
-            <option value="">전체 소관기관</option>
-          </select>
-        </div>
-
-        <!-- 온라인 처리 여부 필터 -->
-        <div>
-          <label for="onlineSelect" class="block text-xs font-semibold text-slate-600 mb-1">온라인 처리 여부</label>
-          <select id="onlineSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
-            <option value="">전체</option>
-            <option value="가능">온라인 가능</option>
-            <option value="불가">온라인 불가</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- 검색 초기화 버튼 -->
-      <div class="mt-4 flex justify-end">
-        <button id="resetBtn" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
-          <i class="fa-solid fa-rotate-left"></i> 필터 초기화
-        </button>
-      </div>
-    </section>
-
-    <!-- 민원분야 카드 섹션 (요구사항: 민원분야명 · 건수 · 평균 처리기한일) -->
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-chart-pie text-gov-lightblue"></i>
-            민원분야별 현황 카테고리
-          </h2>
-          <p class="text-sm text-slate-500">분야별 서비스 건수 및 평균 처리기한일 통계 카드입니다. (클릭시 해당 분야 필터링)</p>
-        </div>
-      </div>
-
-      <!-- 민원분야 카드가 동적으로 동적으로 동적으로 동적으로 렌더링될 영역 -->
-      <div id="categoryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- JS로 동적 생성됨 -->
-      </div>
-    </section>
-
-    <!-- 민원서비스 상세 목록 섹션 -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-table-list text-gov-lightblue"></i>
-          민원서비스 상세 데이터 목록
-        </h2>
-        <span class="text-xs text-slate-500">총 22건의 데이터 연동 완료</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-              <th class="py-3.5 px-4 font-semibold">서비스ID</th>
-              <th class="py-3.5 px-4 font-semibold">서비스명</th>
-              <th class="py-3.5 px-4 font-semibold">민원분야</th>
-              <th class="py-3.5 px-4 font-semibold">소관기관</th>
-              <th class="py-3.5 px-4 font-semibold text-center">온라인 처리</th>
-              <th class="py-3.5 px-4 font-semibold text-right">처리기한(일)</th>
-              <th class="py-3.5 px-4 font-semibold text-right">수수료(원)</th>
-            </tr>
-          </thead>
-          <tbody id="servicesTableBody" class="divide-y divide-slate-200 text-sm">
-            <!-- JS로 동적 생성됨 -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- 데이터가 없는 경우 안내 -->
-      <div id="noResultsMessage" class="hidden p-12 text-center text-slate-500">
-        <i class="fa-solid fa-circle-exclamation text-4xl mb-3 text-slate-300"></i>
-        <p class="text-base font-medium">검색 결과가 없습니다.</p>
-        <p class="text-xs mt-1">다른 검색어나 필터 조건으로 다시 시도해보세요.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 푸터 영역 -->
-  <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
-      <div>
-        <p class="font-bold text-slate-200 mb-1">행정안전부 민원제도혁신 과제 산출물</p>
-        <p>© 2026 Ministry of the Interior and Safety. All rights reserved.</p>
-      </div>
-      <div class="flex items-center space-x-4 text-slate-400">
-        <span><i class="fa-solid fa-file-csv mr-1"></i>민원서비스.csv 기반</span>
-        <span>|</span>
-        <span><i class="fa-solid fa-code mr-1"></i>정적 페이지 구현 완료</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 카드뉴스 상세 모달 -->
-  <div id="cardModal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm" onclick="closeCardModal()">
-    <div class="bg-white rounded-2xl overflow-hidden max-w-lg w-full shadow-2xl transition-transform" onclick="event.stopPropagation()">
-      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="modalTitle" class="font-bold text-slate-800">카드뉴스 상세보기</h3>
-        <button onclick="closeCardModal()" class="text-slate-400 hover:text-slate-600 p-1 text-xl">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="p-4 bg-slate-50 flex justify-center">
-        <img id="modalImg" src="" alt="카드뉴스 확대보기" class="rounded-xl shadow-md w-full max-w-sm h-auto aspect-square object-cover">
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // 카드뉴스 원본 정보 및 이미지 대체용 SVG 생성기
-    const cardDataMap = {
-      1: { num: '#1', title: '민원 서비스 혁신', items: ['디지털 전환 가속', '응답시간 단축', '시민 만족도 향상'], bg: '#1b497d' },
-      2: { num: '#2', title: '정부24 고도화', items: ['통합 본인확인', '페이지뷰 32억 회', '모바일 비율 78%'], bg: '#c84527' },
-      3: { num: '#3', title: 'AI 챗봇 도입', items: ['24시간 응답', '다국어 지원', '자동 분류 처리'], bg: '#23854e' },
-      4: { num: '#4', title: '부처 간 연계', items: ['데이터 자동 공유', '일회 입력 원칙', '시민 부담 감소'], bg: '#5d3184' },
-      5: { num: '#5', title: '만족도 4.32점', items: ['친절성 4.36점', '신속성 4.32점', '정확성 4.28점'], bg: '#b1751d' }
-    };
-
-    function generateCardSvg(num) {
-      const card = cardDataMap[num];
-      if (!card) return '';
-      
-      const itemsSvg = card.items.map((item, idx) => 
-        `<text x="35" y="${200 + idx * 36}" fill="#ffffff" font-size="20" font-family="'Noto Sans KR', sans-serif">${item}</text>`
-      ).join('');
-
-      const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-        <rect width="400" height="400" fill="${card.bg}"/>
-        <text x="35" y="55" fill="#ffffff" font-size="18" font-family="'Noto Sans KR', sans-serif" opacity="0.9">${card.num}</text>
-        <text x="35" y="130" fill="#ffffff" font-size="30" font-weight="bold" font-family="'Noto Sans KR', sans-serif">${card.title}</text>
-        ${itemsSvg}
-      </svg>`;
-
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
-    }
-
-    // 로컬 카드뉴스1~5.png 로드 실패시 SVG로 자동 대체
-    function handleCardImgError(img, cardNum) {
-      img.onerror = null;
-      img.src = generateCardSvg(cardNum);
-    }
-
-    // 카드뉴스 모달 열기 / 닫기
-    function openCardModal(cardNum) {
-      const imgElem = document.getElementById(`cardImg${cardNum}`);
-      const modal = document.getElementById('cardModal');
-      const modalImg = document.getElementById('modalImg');
-      const modalTitle = document.getElementById('modalTitle');
-
-      if (imgElem && cardDataMap[cardNum]) {
-        modalImg.src = imgElem.src;
-        modalTitle.textContent = `${cardDataMap[cardNum].num} ${cardDataMap[cardNum].title}`;
-        modal.classList.remove('hidden');
-      }
-    }
-
-    function closeCardModal() {
-      document.getElementById('cardModal').classList.add('hidden');
-    }
-
-    // 첨부 데이터 JSON 연동 (22건)
-    const rawData = [
-      { "서비스ID": "S001", "서비스명": "주민등록등본 발급", "소관기관": "주민센터", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 7, "수수료": 500 },
-      { "서비스ID": "S002", "서비스명": "전입신고", "소관기관": "복지정책과", "민원분야": "주민등록", "온라인처리": "불가", "처리기한일": 1, "수수료": 0 },
-      { "서비스ID": "S003", "서비스명": "인감증명 발급", "소관기관": "복지정책과", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
-      { "서비스ID": "S004", "서비스명": "주민등록증 재발급", "소관기관": "건축과", "민원분야": "주민등록", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
-      { "서비스ID": "S005", "서비스명": "건축물대장 발급", "소관기관": "구청 민원봉사과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 0, "수수료": 1000 },
-      { "서비스ID": "S006", "서비스명": "건축허가 신청", "소관기관": "건축과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 1, "수수료": 2000 },
-      { "서비스ID": "S007", "서비스명": "용도변경 신고", "소관기관": "시청 민원과", "민원분야": "건축", "온라인처리": "불가", "처리기한일": 0, "수수료": 0 },
-      { "서비스ID": "S008", "서비스명": "지방세 납부확인서", "소관기관": "건축과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 1, "수수료": 1000 },
-      { "서비스ID": "S009", "서비스명": "취득세 신고", "소관기관": "교통행정과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 0, "수수료": 0 },
-      { "서비스ID": "S010", "서비스명": "재산세 조회", "소관기관": "교통행정과", "민원분야": "세무", "온라인처리": "가능", "처리기한일": 3, "수수료": 0 },
-      { "서비스ID": "S011", "서비스명": "기초연금 신청", "소관기관": "건축과", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 7, "수수료": 500 },
-      { "서비스ID": "S012", "서비스명": "복지급여 조회", "소관기관": "시청 민원과", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 14, "수수료": 5000 },
-      { "서비스ID": "S013", "서비스명": "장애인 등록", "소관기관": "주민센터", "민원분야": "복지", "온라인처리": "가능", "처리기한일": 5, "수수료": 0 },
-      { "서비스ID": "S014", "서비스명": "자동차 등록", "소관기관": "주민센터", "민원분야": "교통", "온라인처리": "가능", "처리기한일": 1, "수수료": 5000 },
-      { "서비스ID": "S015", "서비스명": "운전면허 갱신", "소관기관": "교통행정과", "민원분야": "교통", "온라인처리": "불가", "처리기한일": 1, "수수료": 0 },
-      { "서비스ID": "S016", "서비스명": "주정차 위반 조회", "소관기관": "주민센터", "민원분야": "교통", "온라인처리": "가능", "처리기한일": 7, "수수료": 1000 },
-      { "서비스ID": "S017", "서비스명": "배출시설 신고", "소관기관": "주민센터", "민원분야": "환경", "온라인처리": "가능", "처리기한일": 1, "수수료": 0 },
-      { "서비스ID": "S018", "서비스명": "폐기물 처리 신청", "소관기관": "시청 민원과", "민원분야": "환경", "온라인처리": "가능", "처리기한일": 14, "수수료": 5000 },
-      { "서비스ID": "S019", "서비스명": "식품영업 신고", "소관기관": "건축과", "민원분야": "위생", "온라인처리": "가능", "처리기한일": 3, "수수료": 2000 },
-      { "서비스ID": "S020", "서비스명": "위생업소 조회", "소관기관": "시청 민원과", "민원분야": "위생", "온라인처리": "불가", "처리기한일": 7, "수수료": 500 },
-      { "서비스ID": "S021", "서비스명": "여권 발급 신청", "소관기관": "건축과", "민원분야": "여권", "온라인처리": "가능", "처리기한일": 7, "수수료": 1000 },
-      { "서비스ID": "S022", "서비스명": "여권 재발급", "소관기관": "교통행정과", "민원분야": "여권", "온라인처리": "가능", "처리기한일": 1, "수수료": 1000 }
-    ];
-
-    // 분야별 컬러 & 아이콘 매핑
-    const categoryTheme = {
-      '주민등록': { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: 'fa-id-card' },
-      '건축': { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: 'fa-building' },
-      '세무': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', icon: 'fa-coins' },
-      '복지': { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', icon: 'fa-hand-holding-heart' },
-      '교통': { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', icon: 'fa-car' },
-      '환경': { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', icon: 'fa-leaf' },
-      '위생': { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', icon: 'fa-utensils' },
-      '여권': { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', icon: 'fa-passport' }
-    };
-
-    // DOM 요소 초기화
-    document.addEventListener('DOMContentLoaded', () => {
-      initFilterOptions();
-      renderCategoryCards(rawData);
-      renderTable(rawData);
-
-      // 이벤트 리스너 등록
-      document.getElementById('searchInput').addEventListener('input', filterData);
-      document.getElementById('categorySelect').addEventListener('change', filterData);
-      document.getElementById('agencySelect').addEventListener('change', filterData);
-      document.getElementById('onlineSelect').addEventListener('change', filterData);
-      document.getElementById('resetBtn').addEventListener('click', resetFilters);
-    });
-
-    // 드롭다운 옵션 초기화
-    function initFilterOptions() {
-      const categories = [...new Set(rawData.map(item => item.민원분야))];
-      const agencies = [...new Set(rawData.map(item => item.소관기관))];
-
-      const catSelect = document.getElementById('categorySelect');
-      categories.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        catSelect.appendChild(opt);
-      });
-
-      const agencySelect = document.getElementById('agencySelect');
-      agencies.forEach(agency => {
-        const opt = document.createElement('option');
-        opt.value = agency;
-        opt.textContent = agency;
-        agencySelect.appendChild(opt);
-      });
-    }
-
-    // 민원분야 카드 계산 및 렌더링 (요구사항: 민원분야명 · 건수 · 평균 처리기한일)
-    function renderCategoryCards(currentData) {
-      const grid = document.getElementById('categoryCardsGrid');
-      grid.innerHTML = '';
-
-      // 전체 데이터 기준으로 분야 목록 생성
-      const categories = [...new Set(rawData.map(item => item.민원분야))];
-
-      categories.forEach(cat => {
-        // 필터링된 전체 데이터 내 해당 분야 항목들
-        const items = currentData.filter(d => d.민원분야 === cat);
-        const count = items.length;
-        
-        let avgDays = 0;
-        if (count > 0) {
-          const sumDays = items.reduce((acc, cur) => acc + Number(cur.처리기한일), 0);
-          avgDays = (sumDays / count).toFixed(1);
-          // 소수점이 .0 이면 정수로 표기
-          if (avgDays.endsWith('.0')) avgDays = Math.round(avgDays);
+        // 타임라인 렌더링
+        function renderTimeline() {
+            timelineContainer.innerHTML = timelineData.map(item => `
+                <div class="relative pl-6 sm:pl-8 group">
+                    <!-- 타임라인 노드 점 -->
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 ${item.highlight ? 'bg-orange-500 border-amber-200 ring-4 ring-orange-300/60 animate-pulse' : 'bg-white border-orange-400'}"></span>
+                    
+                    <div class="p-4 rounded-2xl border transition-all ${item.highlight ? 'bg-gradient-to-r from-orange-100 to-amber-100 border-orange-300 shadow-md' : 'bg-orange-50/50 border-orange-100 hover:bg-orange-50'}">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="font-bold text-base sm:text-lg ${item.highlight ? 'text-rose-600' : 'text-orange-600'}">${item.time}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${item.highlight ? 'bg-orange-500 text-white font-bold' : 'bg-white border border-orange-200 text-slate-600'}">${item.badge}</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-800">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        const theme = categoryTheme[cat] || { bg: 'bg-slate-50', text: 'text-slate-700', border: 'border-slate-200', icon: 'fa-folder' };
+        // 체크리스트 렌더링
+        function renderChecklist() {
+            checklistContainer.innerHTML = checklistData.map((item, index) => `
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-orange-50/60 border border-orange-100 hover:border-orange-300 transition-colors">
+                    <input type="checkbox" id="check-${index}" class="checkbox-custom w-4 h-4 accent-orange-500 rounded cursor-pointer shrink-0">
+                    <label for="check-${index}" class="text-sm text-slate-700 cursor-pointer flex-1 select-none transition-colors">${item}</label>
+                </div>
+            `).join('');
 
-        const cardHtml = `
-          <div onclick="selectCategoryFilter('${cat}')" 
-               class="cursor-pointer bg-white rounded-xl p-5 border ${theme.border} shadow-sm hover:shadow-md transition-all duration-200 group flex flex-col justify-between relative overflow-hidden">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center justify-center p-2.5 ${theme.bg} ${theme.text} rounded-lg text-lg group-hover:scale-110 transition-transform">
-                <i class="fa-solid ${theme.icon}"></i>
-              </span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${count > 0 ? 'bg-slate-100 text-slate-700' : 'bg-slate-50 text-slate-400'}">
-                ${count}건
-              </span>
-            </div>
-            <div>
-              <h3 class="font-bold text-slate-800 text-base mb-1 group-hover:text-blue-600 transition-colors">${cat}</h3>
-              <div class="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
-                <span>평균 처리기한</span>
-                <span class="font-bold ${theme.text} text-sm">${count > 0 ? avgDays + '일' : '-'}</span>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.insertAdjacentHTML('beforeend', cardHtml);
-      });
-    }
+            // 체크박스 이벤트 연결
+            const checkboxes = checklistContainer.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+            updateProgress();
+        }
 
-    // 민원서비스 데이터 테이블 렌더링
-    function renderTable(data) {
-      const tbody = document.getElementById('servicesTableBody');
-      const noResults = document.getElementById('noResultsMessage');
-      tbody.innerHTML = '';
+        // 체크리스트 진행률 업데이트
+        function updateProgress() {
+            const checkboxes = checklistContainer.querySelectorAll('input[type="checkbox"]');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            checklistProgress.textContent = `${checkedCount} / ${checkboxes.length}`;
+        }
 
-      if (data.length === 0) {
-        noResults.classList.remove('hidden');
-        return;
-      } else {
-        noResults.classList.add('hidden');
-      }
+        // 토스트 알림 표시
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 2500);
+        }
 
-      data.forEach(item => {
-        const theme = categoryTheme[item.민원분야] || { bg: 'bg-slate-50', text: 'text-slate-700' };
-        const isOnline = item.온라인처리 === '가능';
+        // 일정 복사 기능 (iFrame 호환 execCommand 사용)
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = [
+                "🌅 남해 보리암 일출 여행 일정 (12/27 일)",
+                "• 05:15 진주 옥봉 LH 출발",
+                "• 05:45 사천읍 덕진봄아파트 친구 픽업",
+                "• 05:50 보리암 복곡 제2주차장 출발",
+                "• 06:55 주차장 도착",
+                "• 07:00 보리암 도보 이동 시작",
+                "• 07:20 보리암 도착 및 일출 대기",
+                "• 07:32 일출 감상 및 사진 촬영",
+                "• 08:15 하산 시작",
+                "• 08:30 삼천포 대방동으로 이동 (약 40분)",
+                "• 09:10 아침 식사 (택 1)",
+                "   1) 시락 - 시락국 정식 (경남 사천시 대방1길 13 1층)",
+                "   2) 대방돼지국밥 (경남 사천시 대방1길 12)",
+                "",
+                "※ 방한용품(패딩/장갑/핫팩) & 손전등 꼭 챙기기!"
+            ].join('\n');
 
-        const row = `
-          <tr class="hover:bg-slate-50 transition-colors">
-            <td class="py-3.5 px-4 font-mono font-medium text-xs text-slate-500">${item.서비스ID}</td>
-            <td class="py-3.5 px-4 font-bold text-slate-900">${item.서비스명}</td>
-            <td class="py-3.5 px-4">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${theme.bg} ${theme.text}">
-                ${item.민원분야}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 text-slate-600">${item.소관기관}</td>
-            <td class="py-3.5 px-4 text-center">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${isOnline ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
-                <i class="fa-solid ${isOnline ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-slate-400'} mr-1"></i>
-                ${item.온라인처리}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 text-right font-medium text-slate-800">${item.처리기한일}일</td>
-            <td class="py-3.5 px-4 text-right font-medium text-slate-800">${item.수수료.toLocaleString()}원</td>
-          </tr>
-        `;
-        tbody.insertAdjacentHTML('beforeend', row);
-      });
-    }
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
 
-    // 필터링 메인 로직 (결과 N건 동적 반영)
-    function filterData() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const selectedCategory = document.getElementById('categorySelect').value;
-      const selectedAgency = document.getElementById('agencySelect').value;
-      const selectedOnline = document.getElementById('onlineSelect').value;
+            try {
+                document.execCommand('copy');
+                showToast("친구에게 보낼 일정이 복사되었습니다!");
+            } catch (err) {
+                showToast("복사에 실패했습니다. 다시 시도해 주세요.");
+            }
+            document.body.removeChild(textArea);
+        });
 
-      const filtered = rawData.filter(item => {
-        const matchQuery = !query || 
-          item.서비스명.toLowerCase().includes(query) ||
-          item.민원분야.toLowerCase().includes(query) ||
-          item.소관기관.toLowerCase().includes(query) ||
-          item.서비스ID.toLowerCase().includes(query);
-
-        const matchCategory = !selectedCategory || item.민원분야 === selectedCategory;
-        const matchAgency = !selectedAgency || item.소관기관 === selectedAgency;
-        const matchOnline = !selectedOnline || item.온라인처리 === selectedOnline;
-
-        return matchQuery && matchCategory && matchAgency && matchOnline;
-      });
-
-      // "결과 N건" 표기 업데이트
-      document.getElementById('resultCount').textContent = filtered.length;
-      
-      // 카드 및 테이블 업데이트
-      renderCategoryCards(filtered);
-      renderTable(filtered);
-    }
-
-    // 카테고리 카드 직접 클릭시 해당 분야 선택
-    function selectCategoryFilter(categoryName) {
-      const catSelect = document.getElementById('categorySelect');
-      if (catSelect.value === categoryName) {
-        catSelect.value = ''; // 이미 선택되어 있으면 해제
-      } else {
-        catSelect.value = categoryName;
-      }
-      filterData();
-    }
-
-    // 필터 초기화
-    function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('categorySelect').value = '';
-      document.getElementById('agencySelect').value = '';
-      document.getElementById('onlineSelect').value = '';
-      filterData();
-    }
-  </script>
+        // 초기화
+        window.onload = function() {
+            renderTimeline();
+            renderChecklist();
+        };
+    </script>
 </body>
 </html>
