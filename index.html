@@ -221,6 +221,14 @@
         <span id="toast-message">일정이 클립보드에 복사되었습니다!</span>
     </div>
 
+    <!-- 배경음악 오디오 요소 (동일 경로 happiness.mp3) -->
+    <audio id="bgm-audio" src="happiness.mp3" autoplay loop preload="auto"></audio>
+
+    <!-- 배경음악 플로팅 컨트롤 버튼 -->
+    <button id="bgm-toggle-btn" title="배경음악 재생/일시정지" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-white/90 backdrop-blur-md border border-orange-200 shadow-lg shadow-orange-200/50 flex items-center justify-center text-xl hover:scale-105 active:scale-95 transition-all">
+        <span id="bgm-icon">🔇</span>
+    </button>
+
     <script>
         // 타임라인 데이터
         const timelineData = [
@@ -342,10 +350,46 @@
             document.body.removeChild(textArea);
         });
 
+        // 배경음악(happiness.mp3) 자동 재생 및 컨트롤
+        const bgmAudio = document.getElementById('bgm-audio');
+        const bgmToggleBtn = document.getElementById('bgm-toggle-btn');
+        const bgmIcon = document.getElementById('bgm-icon');
+
+        function updateBgmIcon() {
+            bgmIcon.textContent = bgmAudio.paused ? '🔇' : '🎵';
+        }
+
+        function tryAutoPlay() {
+            bgmAudio.play().then(() => {
+                updateBgmIcon();
+            }).catch(() => {
+                // 브라우저 자동 재생 정책으로 차단된 경우, 첫 클릭/터치 시 재생
+                updateBgmIcon();
+                const resumeOnInteract = () => {
+                    bgmAudio.play().then(updateBgmIcon).catch(() => {});
+                    document.removeEventListener('click', resumeOnInteract);
+                    document.removeEventListener('touchstart', resumeOnInteract);
+                };
+                document.addEventListener('click', resumeOnInteract);
+                document.addEventListener('touchstart', resumeOnInteract);
+            });
+        }
+
+        bgmToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (bgmAudio.paused) {
+                bgmAudio.play().then(updateBgmIcon).catch(() => {});
+            } else {
+                bgmAudio.pause();
+                updateBgmIcon();
+            }
+        });
+
         // 초기화
         window.onload = function() {
             renderTimeline();
             renderChecklist();
+            tryAutoPlay();
         };
     </script>
 </body>
